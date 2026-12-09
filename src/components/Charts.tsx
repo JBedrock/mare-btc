@@ -392,81 +392,56 @@ export function ScoreChart({ m }: { m: ModelOutput }) {
 // ---------------------------------------------------------------------------------- liquidez
 export function LiquidityChart({ m }: { m: ModelOutput }) {
   const pal = usePalette();
-  const rows = m.rows.filter((r) => r.date >= '2019-01-01');
-  // estende o eixo 91 dias à frente com a liquidez que ainda vai "chegar" ao preço
-  const lastT = rows[rows.length - 1].t;
-  const future = m.rows
-    .filter((r) => r.gli != null && r.t > lastT - 91 * 864e5)
-    .map((r) => ({ t: r.t + 91 * 864e5, price: null as number | null, gliLead: r.gli }));
-  const data = [...rows.map((r) => ({ t: r.t, price: r.price as number | null, gliLead: r.gliLead })), ...future];
-  const endT = data[data.length - 1].t;
+  const data = m.rows.filter((r) => r.date >= '2019-01-01').map((r) => ({ t: r.t, price: r.price as number | null, gli: r.gli as number | null }));
   const Tip = makeTooltip((k, v) => (k === 'price' ? fmtUsd(v) : t(`US$ ${fmtNum(v, 2)} tri`, `$${fmtNum(v, 2)} trillion`)));
-  const today = (
-    <ReferenceLine
-      x={lastT}
-      stroke={pal.ink}
-      strokeDasharray="3 3"
-    />
-  );
   return (
     <section className="section chart-section" id="grafico-liquidez">
       <h2>{t('Liquidez global e o preço do BTC', 'Global liquidity and BTC price')}</h2>
       <KeyRow
         items={[
           { label: t('Preço do BTC', 'BTC price'), color: pal.ink, kind: 'thick' },
-          { label: t('Liquidez global, deslocada 91 dias para a frente', 'Global liquidity, shifted 91 days ahead'), color: pal.blue, kind: 'thick' },
-          { label: t('Depois da linha tracejada (hoje): liquidez das últimas 13 semanas, deslocada', 'After the dashed line (today): liquidity from the last 13 weeks, shifted'), color: pal.blue, kind: 'area' },
+          { label: t('Liquidez global, nas mesmas datas', 'Global liquidity, on the same dates'), color: pal.blue, kind: 'thick' },
         ]}
       />
       <div className="panels">
         <Panel label={t('Preço do BTC, US$ (escala log)', 'BTC price, US$ (log scale)')} height={240}>
           <ComposedChart data={data} syncId="liq" margin={{ top: 6, right: 12, bottom: 0, left: 0 }}>
             <CartesianGrid stroke={pal.hair} vertical={false} />
-            <ReferenceArea x1={lastT} x2={endT} fill={pal.blue} fillOpacity={0.08} />
-            {today}
             <XAxis {...xAxisProps(pal, true)} />
             <YAxis scale="log" domain={['auto', 'auto']} tickFormatter={fmtAxisUsd} stroke={pal.ink} tick={tick(pal.ink)} width={Y_W} />
             <Tooltip content={<Tip />} />
             <Line dataKey="price" name="BTC" stroke={pal.ink} dot={false} strokeWidth={2} isAnimationActive={false} />
           </ComposedChart>
         </Panel>
-        <Panel label={t('Liquidez global +91 dias, US$ trilhões', 'Global liquidity +91 days, US$ trillions')} height={220}>
+        <Panel label={t('Liquidez global, US$ trilhões', 'Global liquidity, US$ trillions')} height={220}>
           <ComposedChart data={data} syncId="liq" margin={{ top: 6, right: 12, bottom: 0, left: 0 }}>
             <CartesianGrid stroke={pal.hair} vertical={false} />
-            <ReferenceArea x1={lastT} x2={endT} fill={pal.blue} fillOpacity={0.08} />
-            {today}
             <XAxis {...xAxisProps(pal)} />
             <YAxis domain={['auto', 'auto']} tickFormatter={(v) => fmtNum(v, 0)} stroke={pal.ink} tick={tick(pal.ink)} width={Y_W} tickCount={4} />
             <Tooltip content={<Tip />} />
-            <Line dataKey="gliLead" name={t('Liquidez +91 dias', 'Liquidity +91 days')} stroke={pal.blue} dot={false} strokeWidth={2.4} isAnimationActive={false} connectNulls />
+            <Line dataKey="gli" name={t('Liquidez global', 'Global liquidity')} stroke={pal.blue} dot={false} strokeWidth={2.4} isAnimationActive={false} connectNulls />
           </ComposedChart>
         </Panel>
       </div>
       <p className="chart-note">
         <strong>{t('Como ler.', 'How to read.')}</strong>{' '}
         {t(
-          'Em cima, o preço do BTC. Embaixo, o dinheiro em circulação no mundo: quanto os bancos centrais dos EUA, da Europa e do Japão injetam no sistema, mais o dinheiro na economia americana (M2). Compare a direção das duas linhas: períodos de liquidez em alta costumam coincidir com preço em alta, mas há exceções longas, e o intervalo entre uma e outra muda.',
-          'Top, BTC price. Bottom, the money circulating in the world: how much the central banks of the US, Europe and Japan inject into the system, plus the money in the US economy (M2). Compare the direction of the two lines: periods of rising liquidity often coincide with a rising price, but there are long exceptions, and the gap between the two changes.',
+          'Em cima, o preço do BTC. Embaixo, o dinheiro em circulação no mundo: quanto os bancos centrais dos EUA, da Europa e do Japão injetam no sistema, mais o dinheiro na economia americana (M2). As duas linhas estão nas datas reais. Compare a direção: períodos de liquidez em alta costumam coincidir com preço em alta, mas há exceções longas, como 2024, quando o preço subiu com a liquidez fraca.',
+          'Top, BTC price. Bottom, the money circulating in the world: how much the central banks of the US, Europe and Japan inject into the system, plus the money in the US economy (M2). Both lines are on their real dates. Compare the direction: periods of rising liquidity often coincide with a rising price, but there are long exceptions, such as 2024, when price rose with weak liquidity.',
         )}
       </p>
       <div className="aside-note">
-        <h3>{t('Por que a linha está deslocada 91 dias?', 'Why is the line shifted 91 days?')}</h3>
+        <h3>{t('A liquidez antecipa o preço?', 'Does liquidity lead price?')}</h3>
         <p>
           {t(
-            'Dinheiro novo não chega ao preço do Bitcoin no mesmo dia: passa primeiro pelos bancos, pelo crédito e pelos títulos. Por isso muitos analistas desenham a liquidez empurrada para a frente, e o gráfico faz o mesmo: o que aparece hoje no painel de baixo é a liquidez de três meses atrás, e o que aparece depois da linha tracejada é a liquidez das últimas 13 semanas.',
-            'New money does not reach Bitcoin’s price on the same day: it passes first through banks, credit and bonds. That is why many analysts draw liquidity pushed forward, and the chart does the same: what the bottom panel shows today is liquidity from three months ago, and what appears after the dashed line is liquidity from the last 13 weeks.',
+            'Muitos analistas dizem que a liquidez chega ao preço do Bitcoin com cerca de três meses de atraso, e desenham a liquidez empurrada para a frente. Este gráfico não faz isso, porque os testes com os dados do app, de 2015 a 2026, não confirmaram um atraso fixo: às vezes o preço reagiu antes, às vezes depois, às vezes não reagiu.',
+            'Many analysts say liquidity reaches Bitcoin’s price about three months later, and draw liquidity pushed forward. This chart does not, because tests with the app’s data, from 2015 to 2026, did not confirm a fixed lag: sometimes price reacted earlier, sometimes later, sometimes not at all.',
           )}
         </p>
         <p>
           {t(
-            'O número 91 é uma convenção, não uma descoberta deste app. São 13 semanas, um trimestre, o atraso que analistas de liquidez global como Michael Howell (CrossBorder Capital) usam em seus gráficos. Outros analistas falam em algo entre 2 e 3 meses.',
-            'The number 91 is a convention, not a finding of this app. It is 13 weeks, one quarter: the lag that global liquidity analysts such as Michael Howell (CrossBorder Capital) use in their charts. Other analysts put it between 2 and 3 months.',
-          )}
-        </p>
-        <p>
-          {t(
-            'Nos testes com os dados deste app, de 2015 a 2026, nenhum atraso se destacou de forma confiável: o melhor mudava conforme o prazo analisado, e nenhum passou num teste que desconta a chance de achar um bom atraso por acaso. O deslocamento de 91 dias fica no gráfico só para facilitar a comparação visual. Use o gráfico para ver a direção da maré, não como um relógio que marca a data da próxima alta.',
-            'In tests with this app’s data, from 2015 to 2026, no lag stood out reliably: the best one changed with the horizon studied, and none passed a test that discounts the chance of finding a good lag by luck. The 91-day shift stays on the chart only to make the visual comparison easier. Use the chart to see which way the tide is moving, not as a clock that marks the date of the next rally.',
+            'O que os testes mostraram é mais simples: em média, períodos de liquidez em alta foram seguidos de retornos melhores. Use o gráfico para ver se a maré está a favor ou contra, não para marcar a data da próxima alta.',
+            'What the tests showed is simpler: on average, periods of rising liquidity were followed by better returns. Use the chart to see whether the tide is for or against you, not to mark the date of the next rally.',
           )}
         </p>
       </div>
