@@ -173,6 +173,8 @@ export function Overview({ m }: { m: ModelOutput }) {
   const P = m.posture;
   const N = m.narrative;
   const last52 = m.phases.slice(-52);
+  const liqScore = score.blocks.liquidez ?? 50;
+  const flowScore = score.blocks.fluxos ?? 50;
 
   const rungs: Rung[] = ([
     { name: t('Preço médio de quem comprou nos últimos 5 meses (custo STH)', 'Average cost of buyers from the last 5 months (STH cost)'), v: m.levels.sth ?? NaN },
@@ -208,6 +210,38 @@ export function Overview({ m }: { m: ModelOutput }) {
             <div className="score-band">{band.label}</div>
             <ScoreRuler value={score.total ?? 0} />
           </div>
+          <dl className="score-facts">
+            <div>
+              <dt>{t('Fase', 'Phase')}</dt>
+              <dd>{ph.label}</dd>
+            </div>
+            <div>
+              <dt>{t('Liquidez', 'Liquidity')}</dt>
+              <dd>
+                {fmtNum(liqScore, 0)} · {liqScore < 40 ? t('contra', 'against') : liqScore < 60 ? t('neutra', 'neutral') : t('a favor', 'in favor')}
+              </dd>
+            </div>
+            {row.mvrv != null && (
+              <div>
+                <dt>{t('Preço x custo (MVRV)', 'Price vs cost (MVRV)')}</dt>
+                <dd>
+                  {fmtNum(row.mvrv, 2)} · {row.mvrv < 1 ? t('abaixo do custo', 'below cost') : row.mvrv < 1.5 ? t('perto do custo', 'near cost') : row.mvrv < 2.4 ? t('acima do custo', 'above cost') : t('caro', 'expensive')}
+                </dd>
+              </div>
+            )}
+            <div>
+              <dt>{t('Fluxos (ETFs, corretoras)', 'Flows (ETFs, exchanges)')}</dt>
+              <dd>
+                {fmtNum(flowScore, 0)} · {flowScore < 40 ? t('vendendo', 'selling') : flowScore < 60 ? t('equilibrados', 'balanced') : t('comprando', 'buying')}
+              </dd>
+            </div>
+            <div>
+              <dt>{t('O modelo faria', 'The model would')}</dt>
+              <dd>
+                {t(`${fmtNum(P.dcaMultiplier, P.dcaMultiplier % 1 ? 1 : 0)}× nas compras · ${P.cashReserve[0]}–${P.cashReserve[1]}% guardado`, `${fmtNum(P.dcaMultiplier, P.dcaMultiplier % 1 ? 1 : 0)}× purchases · ${P.cashReserve[0]}–${P.cashReserve[1]}% in cash`)}
+              </dd>
+            </div>
+          </dl>
           <p className="score-note">
             {N.scoreMeaning}
             {delta != null && t(` Variação em 7 dias: ${fmtSigned(delta, 1)} ${Math.abs(delta) >= 2 ? 'pontos' : 'ponto'}.`, ` Change over 7 days: ${fmtSigned(delta, 1)} ${Math.abs(delta) >= 2 ? 'points' : 'point'}.`)}

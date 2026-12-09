@@ -450,3 +450,12 @@ ul.legend-inline { list-style: none; padding: 0; }
 .cycles-table td { white-space: nowrap; }
 .table.cycles-table th, .table.cycles-table th.num { white-space: normal; max-width: 130px; line-height: 1.35; vertical-align: bottom; letter-spacing: 0.08em; }
 .cycles-table td .xsmall { white-space: nowrap; }
+
+/* resumo dentro do quadro da nota */
+.score-facts { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 25%, transparent); display: grid; gap: 6px; }
+.score-facts > div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.score-facts dt { font-size: 0.78rem; opacity: 0.75; }
+.score-facts dd { margin: 0; font-weight: 700; font-size: 0.92rem; text-align: right; }
+.score-facts + .score-note { margin-top: 10px; }
+.score-facts dt { white-space: nowrap; flex-shrink: 0; }
+#resumo { scroll-margin-top: 20px; }

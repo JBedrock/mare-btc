@@ -87,6 +87,12 @@ export default function App() {
     return () => window.removeEventListener('hashchange', on);
   }, []);
 
+  // ao abrir sem endereço de aba, mostra direto o quadro da leitura e da nota
+  useEffect(() => {
+    if (!snap || window.location.hash) return;
+    requestAnimationFrame(() => document.getElementById('resumo')?.scrollIntoView({ block: 'start' }));
+  }, [snap]);
+
   useEffect(() => {
     loadSnapshot()
       .then(setSnap)
