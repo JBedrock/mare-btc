@@ -30,7 +30,10 @@ export function About() {
         <p>
           {t('O nome resume a regra principal do modelo: ', 'The name sums up the model’s main rule: ')}
           <strong>{t('sem liquidez a favor, o modelo não confirma uma fase de alta', 'without supportive liquidity, the model does not confirm a rally phase')}</strong>.{' '}
-          {t('É uma regra de prudência, não uma lei do mercado: o Bitcoin já subiu com liquidez fraca, como em 2024.', 'It is a prudence rule, not a law of the market: Bitcoin has risen with weak liquidity, as in 2024.')}
+          {t(
+            'Para chamar o momento de fase de alta (Markup), o modelo exige preço acima do custo médio dos compradores recentes, preço acima da média de 200 dias com a média subindo e nota de liquidez de pelo menos 50. Se o preço sobe com a liquidez abaixo de 50, ele chama de Transição. É uma regra de prudência, não uma lei do mercado: o Bitcoin já subiu com liquidez fraca, como em 2024, puxado pelos ETFs. Essa regra muda só o nome da fase; o que o modelo faria depende apenas da liquidez.',
+            'To call the moment a rally phase (Markup), the model requires price above the recent buyers’ average cost, price above the 200-day average with the average rising, and a liquidity score of at least 50. If price rises with liquidity below 50, it calls it Transition. It is a prudence rule, not a law of the market: Bitcoin has risen with weak liquidity, as in 2024, pulled by ETFs. This rule only changes the name of the phase; what the model would do depends only on liquidity.',
+          )}
         </p>
 
         <h3>{t('O que o app faz', 'What the app does')}</h3>

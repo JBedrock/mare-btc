@@ -297,6 +297,41 @@ export function Overview({ m }: { m: ModelOutput }) {
           ))}
         </ul>
         {P.profitTaking && <p className="small note">{P.profitTaking}</p>}
+        <div className="aside-note">
+          <h3>{t('Por que essas posturas', 'Why these stances')}</h3>
+          <p>
+            {t(
+              'Nos testes com dados de 2015 a 2026, liquidez crescendo veio, em média, antes de retornos melhores, e liquidez encolhendo, antes de retornos piores. Mas o sinal é fraco e erra com frequência. Por isso o modelo muda o tamanho da aposta conforme a liquidez, sem nunca apostar tudo nela.',
+              'In tests with data from 2015 to 2026, growing liquidity came, on average, before better returns, and shrinking liquidity before worse returns. But the signal is weak and often wrong. That is why the model changes the size of the bet with liquidity, without ever betting everything on it.',
+            )}
+          </p>
+          <ul className="bullets">
+            <li>
+              <strong>{t('Liquidez contra (nota abaixo de 40): 0,5× e 40–50% guardado.', 'Liquidity against (score below 40): 0.5× and 40–50% in cash.')}</strong>{' '}
+              {t(
+                'Foi nesses períodos que ter menos Bitcoin mais ajudou: em 2022, quem seguiu a liquidez ficou com menos de um quarto em BTC e caiu bem menos. O modelo não para de comprar porque o sinal falha muitas vezes; em 2024, o preço subiu justamente com a liquidez fraca.',
+                'These were the periods when holding less Bitcoin helped most: in 2022, following liquidity meant holding less than a quarter in BTC and falling much less. The model does not stop buying because the signal often fails; in 2024, price rose precisely with weak liquidity.',
+              )}
+            </li>
+            <li>
+              <strong>{t('Liquidez neutra (entre 40 e 60): 1× e 25–35% guardado.', 'Neutral liquidity (between 40 and 60): 1× and 25–35% in cash.')}</strong>{' '}
+              {t('A liquidez não diz nada claro, então o modelo não tem motivo para mudar o plano e segue o ritmo normal.', 'Liquidity says nothing clear, so the model has no reason to change the plan and keeps the normal pace.')}
+            </li>
+            <li>
+              <strong>{t('Liquidez a favor (acima de 60): 1,5× e 10–20% guardado.', 'Liquidity in favor (above 60): 1.5× and 10–20% in cash.')}</strong>{' '}
+              {t(
+                'É o ambiente que, em média, veio antes de retornos melhores, então o modelo aumenta a exposição. Não vai a 100% porque a liquidez a favor também já enganou: em 2020, o salto de dinheiro fez esperar retornos muito maiores do que os que vieram.',
+                'It is the environment that, on average, came before better returns, so the model increases exposure. It does not go to 100% because favorable liquidity has also misled: in 2020, the surge of money led to expecting far larger returns than those that came.',
+              )}
+            </li>
+          </ul>
+          <p className="small muted">
+            {t(
+              'Os cortes em 40 e 60 e os valores 0,5×, 1× e 1,5× são escolhas simples e simétricas, não otimizadas nos dados, para não ajustar a regra ao passado. O que os testes sustentam é a direção, não esses números exatos.',
+              'The cutoffs at 40 and 60 and the values 0.5×, 1× and 1.5× are simple, symmetric choices, not optimized on the data, so the rule is not fitted to the past. What the tests support is the direction, not these exact numbers.',
+            )}
+          </p>
+        </div>
       </section>
 
       {/* ------------------------------------------------ fundamentos */}
