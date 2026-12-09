@@ -23,8 +23,8 @@ export function About() {
         </p>
         <p>
           {t(
-            'Como a maré, esse movimento tem ritmo e atraso: as mudanças de liquidez costumam chegar ao preço do Bitcoin cerca de 3 meses depois. Por isso o app tenta ler a maré antes que ela chegue, e cruza essa leitura com o que acontece na própria rede do Bitcoin (quanto os investidores pagaram pelas moedas, quem está comprando e quem está vendendo) e com o desenho do gráfico.',
-            'Like the tide, this movement has a rhythm and a lag: changes in liquidity usually reach Bitcoin’s price about 3 months later. So the app tries to read the tide before it arrives, and crosses that reading with what happens on the Bitcoin network itself (how much investors paid for their coins, who is buying and who is selling) and with the shape of the chart.',
+            'Como a maré, esse movimento leva tempo para chegar ao preço, mas o atraso não é fixo: varia de um ciclo para outro. Por isso o app acompanha a direção da maré e cruza essa leitura com o que acontece na própria rede do Bitcoin (quanto os investidores pagaram pelas moedas, quem está comprando e quem está vendendo) e com o desenho do gráfico.',
+            'Like the tide, this movement takes time to reach the price, but the lag is not fixed: it varies from one cycle to the next. So the app follows the direction of the tide and crosses that reading with what happens on the Bitcoin network itself (how much investors paid for their coins, who is buying and who is selling) and with the shape of the chart.',
           )}
         </p>
         <p>
@@ -40,6 +40,26 @@ export function About() {
           <li>{t('Escreve, a partir dos dados, os cenários possíveis, o que invalida a leitura atual e o que o modelo faria nesse caso.', 'Writes, from the data, the possible scenarios, what invalidates the current reading and what the model would do in that case.')}</li>
           <li>{t('Atualiza uma vez por semana, todo domingo à noite.', 'Updates once a week, every Sunday night.')}</li>
         </ul>
+
+        <h3>{t('O que o modelo é, e o que não é', 'What the model is, and what it is not')}</h3>
+        <p>
+          {t(
+            'O Maré BTC descreve onde o mercado está hoje. Ele junta, num só lugar, o que se pode medir com dados públicos: o preço comparado ao custo médio de quem tem bitcoin (o MVRV), a fase do ciclo contada a partir do halving, a direção da liquidez global e para onde vão os fluxos de corretoras e ETFs. Essas medidas são reais e mostram, por exemplo, se o mercado está caro ou barato em relação ao que os investidores pagaram, ou se o dinheiro está entrando ou saindo.',
+            'Tide BTC describes where the market stands today. It brings together, in one place, what can be measured with public data: the price against the average cost of those who hold bitcoin (MVRV), the cycle phase counted from the halving, the direction of global liquidity and where exchange and ETF flows are going. These measures are real and show, for example, whether the market is expensive or cheap relative to what investors paid, or whether money is coming in or going out.',
+          )}
+        </p>
+        <p>
+          {t(
+            'O modelo não prevê o preço com precisão, e nenhuma ferramenta consegue. Nos testes com dados de 2015 a 2026, todas essas medidas juntas explicam cerca de 10% do movimento do Bitcoin nos três meses seguintes, e menos ainda quando o teste usa só a informação que existia em cada data. O resto vem de notícias, de decisões de grandes compradores e vendedores e do comportamento dos investidores, que nenhum indicador antecipa. Além disso, o Bitcoin teve só três ciclos completos, pouco para separar um padrão de uma coincidência.',
+            'The model does not forecast the price precisely, and no tool can. In tests with data from 2015 to 2026, all these measures together explain about 10% of Bitcoin’s move over the next three months, and even less when the test uses only the information that existed at each date. The rest comes from news, from decisions by large buyers and sellers and from investor behavior, which no indicator anticipates. Bitcoin has also had only three complete cycles, too few to tell a pattern from a coincidence.',
+          )}
+        </p>
+        <p>
+          {t(
+            'Por isso a nota, a fase e "o que o modelo faria" servem para entender o momento e calibrar o risco, não para acertar o dia de comprar ou vender.',
+            'So the score, the phase and "what the model would do" are for understanding the moment and calibrating risk, not for picking the day to buy or sell.',
+          )}
+        </p>
 
         <h3>{t('Fontes de dados', 'Data sources')}</h3>
         <p className="small">
