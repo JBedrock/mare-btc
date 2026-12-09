@@ -1,5 +1,5 @@
 /**
- * Painel: abertura (resumo + nota), onda do ciclo, sugestão, fundamentos,
+ * Painel: abertura (resumo + nota), onda do ciclo, sugestão,
  * grupos de sinais e régua de preços.
  */
 import type { ModelOutput } from '../model';
@@ -364,9 +364,6 @@ export function Overview({ m }: { m: ModelOutput }) {
         </div>
       </section>
 
-      {/* ------------------------------------------------ fundamentos */}
-      <Fundamentos />
-
       {/* ------------------------------------------------ sinais */}
       <section className="section" id="blocos">
         <div className="kicker">{t('Os seis grupos de sinais', 'The six signal groups')}</div>
@@ -428,76 +425,3 @@ export function Overview({ m }: { m: ModelOutput }) {
 }
 
 /** Premissas, ideias e história macroeconômica que fundamentam o app (texto fixo) */
-function Fundamentos() {
-  return (
-    <section className="section" id="fundamentos">
-      <div className="kicker">{t('Fundamentos', 'Foundations')}</div>
-      <h2>{t('Por que o modelo olha para a liquidez', 'Why the model looks at liquidity')}</h2>
-      <div className="essay">
-        <div>
-          <h3>{t('A hipótese', 'The hypothesis')}</h3>
-          <p>
-            {t(
-              'A quantidade de dinheiro disponível no mundo é uma das forças que movem o preço do Bitcoin. Como a oferta é fixa em 21 milhões de moedas, ele costuma reagir com força à expansão e à contração dessa liquidez.',
-              'The amount of money available in the world is one of the forces that move Bitcoin’s price. Because supply is fixed at 21 million coins, it tends to react strongly to the expansion and contraction of that liquidity.',
-            )}
-          </p>
-          <p>
-            {t(
-              'Quando o Fed, o Banco Central Europeu, o Banco do Japão e o crédito privado aumentam a liquidez, parte do dinheiro procura ativos escassos, e o Bitcoin tende a subir. Quando a liquidez encolhe, tende a cair. A relação é real, mas parcial: nos testes, ela explica uma fração pequena do movimento do preço.',
-              'When the Fed, the European Central Bank, the Bank of Japan and private credit add liquidity, part of the money looks for scarce assets, and Bitcoin tends to rise. When liquidity shrinks, it tends to fall. The relationship is real but partial: in tests, it explains a small fraction of the price’s moves.',
-            )}
-          </p>
-        </div>
-        <div>
-          <h3>{t('O que a história mostra', 'What history shows')}</h3>
-          <p>
-            {t(
-              'O Bitcoin nasceu em janeiro de 2009, no meio da crise financeira, quando os bancos centrais começaram a criar dinheiro em escala inédita para salvar o sistema (o chamado afrouxamento quantitativo).',
-              'Bitcoin was born in January 2009, in the middle of the financial crisis, when central banks began creating money on an unprecedented scale to rescue the system (so-called quantitative easing).',
-            )}
-          </p>
-          <p>
-            {t(
-              'Em 2020, os bancos centrais injetaram trilhões de dólares contra a pandemia, e o BTC saiu de cerca de US$ 5 mil para quase US$ 69 mil. Em 2022, o Fed subiu os juros de perto de zero para mais de 4% e passou a enxugar o próprio balanço, e o BTC perdeu mais de 75%. Em 2024, o BTC subiu com a liquidez ainda fraca, puxado pelos ETFs à vista: a liquidez ajuda, mas não é a única força.',
-              'In 2020, central banks injected trillions of dollars against the pandemic, and BTC went from about $5,000 to nearly $69,000. In 2022, the Fed raised rates from near zero to over 4% and began shrinking its balance sheet, and BTC lost more than 75%. In 2024, BTC rose with liquidity still weak, pulled by spot ETFs: liquidity helps, but it is not the only force.',
-            )}
-          </p>
-        </div>
-        <div>
-          <h3>{t('As duas outras camadas', 'The two other layers')}</h3>
-          <p>
-            <strong>{t('Dados da rede (on-chain).', 'Network data (on-chain).')}</strong>{' '}
-            {t(
-              'Como cada movimentação fica registrada, é possível saber quanto os investidores pagaram, em média, pelas suas moedas. Os fundos de ciclo aconteceram quando o preço caiu para perto ou abaixo desse custo.',
-              'Because every transaction is recorded, it is possible to know how much investors paid, on average, for their coins. Cycle bottoms happened when price fell close to or below that cost.',
-            )}
-          </p>
-          <p>
-            <strong>{t('Estrutura de mercado.', 'Market structure.')}</strong>{' '}
-            {t(
-              'Ciclos de cerca de quatro anos, ligados aos halvings, e padrões de acumulação e distribuição no gráfico, no estilo Wyckoff.',
-              'Cycles of about four years, linked to the halvings, and accumulation and distribution patterns on the chart, in the Wyckoff style.',
-            )}
-          </p>
-        </div>
-        <div>
-          <h3>{t('A ideia que une tudo', 'The idea that ties it together')}</h3>
-          <p>
-            {t('Preço barato e gráfico favorável dizem se o momento é ', 'A cheap price and a favorable chart tell you whether the moment is ')}
-            <em>{t('caro ou barato', 'expensive or cheap')}</em>
-            {t('. A liquidez diz se o ambiente está ', '. Liquidity tells you whether the environment is ')}
-            <em>{t('a favor ou contra', 'for or against')}</em>
-            {t(' quem tem risco.', ' those holding risk.')}
-          </p>
-          <p>
-            {t(
-              'Nenhuma das duas marca a data da alta. Nos testes de 2015 a 2026, a liquidez em alta foi seguida, em média, por retornos melhores, mas o atraso mudou de um período para outro e não houve um prazo fixo, nem de três meses nem de dois. O uso que os dados sustentam é dosar o risco: mais exposição quando a liquidez cresce, menos quando ela encolhe.',
-              'Neither one marks the date of the rally. In tests from 2015 to 2026, rising liquidity was followed, on average, by better returns, but the lag changed from one period to another and there was no fixed delay, neither three months nor two. The use the data support is sizing risk: more exposure when liquidity grows, less when it shrinks.',
-            )}
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
