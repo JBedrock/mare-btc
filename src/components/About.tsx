@@ -45,6 +45,20 @@ export function About() {
           <li>{t('Atualiza uma vez por semana, todo domingo à noite.', 'Updates once a week, every Sunday night.')}</li>
         </ul>
 
+        <h3>{t('Um modelo de longo prazo, no gráfico semanal', 'A long-term model, on the weekly chart')}</h3>
+        <p>
+          {t(
+            'O Maré BTC é feito para quem pensa em meses e anos, não em dias. Todos os cálculos usam o tempo gráfico semanal: cada ponto é o fechamento de uma semana, e os sinais só mudam quando uma semana fecha. Movimentos de um dia ou de algumas horas não alteram a nota, a fase nem o que o modelo faria.',
+            'Tide BTC is built for people who think in months and years, not days. Every calculation uses the weekly timeframe: each point is a weekly close, and signals only change when a week closes. Moves over a day or a few hours do not change the score, the phase or what the model would do.',
+          )}
+        </p>
+        <p>
+          {t(
+            'Os dados são coletados e o modelo é recalculado uma vez por semana, no domingo à noite, no início da semana. A nota é avaliada contra o que o Bitcoin fez nos 12 meses seguintes, e as fases do ciclo costumam durar meses. Por isso o app não serve para operar no curto prazo, como day trade ou swing trade.',
+            'Data is collected and the model is recalculated once a week, on Sunday night, at the start of the week. The score is evaluated against what Bitcoin did over the following 12 months, and cycle phases usually last months. That is why the app is not meant for short-term trading, such as day trading or swing trading.',
+          )}
+        </p>
+
         <h3>{t('O que o modelo é, e o que não é', 'What the model is, and what it is not')}</h3>
         <p>
           {t(
