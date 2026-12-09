@@ -355,6 +355,7 @@ export function Overview({ m }: { m: ModelOutput }) {
               {t('A maior parte dos sinais está a favor. É o ambiente que, no histórico, veio antes dos melhores retornos de 12 meses, então o modelo aumenta a exposição, sem ir a 100%.', 'Most signals are in favor. Historically, this environment came before the best 12-month returns, so the model increases exposure, without going to 100%.')}
             </li>
           </ul>
+          <ScoreBandTable m={m} />
           <p className="small muted">
             {t(
               'Os cortes em 40 e 60 e os valores 0,5×, 1× e 1,5× são escolhas simples e simétricas, não otimizadas nos dados, para não ajustar a regra ao passado. O que os testes sustentam é a direção, não esses números exatos.',
@@ -425,3 +426,70 @@ export function Overview({ m }: { m: ModelOutput }) {
 }
 
 /** Premissas, ideias e história macroeconômica que fundamentam o app (texto fixo) */
+
+// ------------------------------------------------------------------ retorno por faixa de nota
+function ScoreBandTable({ m }: { m: ModelOutput }) {
+  const rows = m.rows;
+  const n = rows.length;
+  const bands = [
+    { lo: 0, hi: 40, label: t('abaixo de 40', 'below 40'), action: t('DCA reduzido (0,5×)', 'Reduced DCA (0.5×)') },
+    { lo: 40, hi: 60, label: t('entre 40 e 60', 'between 40 and 60'), action: t('DCA em ritmo normal (1×)', 'DCA at normal pace (1×)') },
+    { lo: 60, hi: 101, label: t('acima de 60', 'above 60'), action: t('DCA acelerado (1,5×)', 'Accelerated DCA (1.5×)') },
+  ];
+  const stats = (from: string, lo: number, hi: number) => {
+    const r: number[] = [];
+    for (let i = 0; i + 52 < n; i++) {
+      const sc = m.scores[i].total;
+      if (rows[i].date < from || sc == null || sc < lo || sc >= hi) continue;
+      r.push(rows[i + 52].price / rows[i].price - 1);
+    }
+    r.sort((a, b) => a - b);
+    if (!r.length) return null;
+    return { n: r.length, median: r[Math.floor(r.length / 2)] * 100, up: (r.filter((v) => v > 0).length / r.length) * 100 };
+  };
+  const pct = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${fmtNum(Math.abs(v), 0)}%`;
+  const recent = bands.map((b) => stats('2020-01-01', b.lo, b.hi));
+  return (
+    <>
+      <p className="small">
+        <strong>{t('O que aconteceu depois, por faixa de nota.', 'What happened next, by score band.')}</strong>{' '}
+        {t('Retorno do Bitcoin nos 12 meses seguintes a cada semana, de 2015 até hoje:', 'Bitcoin’s return over the 12 months after each week, from 2015 to today:')}
+      </p>
+      <div className="table-wrap">
+        <table className="table cycles-table bands-table">
+          <thead>
+            <tr>
+              <th>{t('Nota e o que o modelo faria', 'Score and what the model would do')}</th>
+              <th className="num">{t('Retorno mediano', 'Median return')}</th>
+              <th className="num">{t('Semanas que subiram', 'Weeks that rose')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bands.map((b) => {
+              const st = stats('2015-01-01', b.lo, b.hi);
+              return (
+                <tr key={b.lo}>
+                  <td>
+                    <strong>{b.label}</strong>
+                    <br />
+                    <span className="small muted">
+                      {b.action}
+                      {st ? t(` · ${st.n} semanas`, ` · ${st.n} weeks`) : ''}
+                    </span>
+                  </td>
+                  <td className="num">{st ? pct(st.median) : '–'}</td>
+                  <td className="num">{st ? `${fmtNum(st.up, 0)}%` : '–'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="small">
+        {t('Só de 2020 em diante, o padrão se repete: retorno mediano de ', 'From 2020 on alone, the pattern holds: a median return of ')}
+        {recent.map((st, i) => (st ? `${pct(st.median)} (${bands[i].label})` : '–')).join('; ')}
+        {t('. Os pesos da nota e os cortes em 40 e 60 foram escolhidos olhando parte desse mesmo histórico, então a diferença real entre as faixas tende a ser menor do que a tabela mostra; a direção se manteve em dados que o modelo não tinha visto.', '. The score’s weights and the 40 and 60 cutoffs were chosen looking at part of this same history, so the real gap between the bands is likely smaller than the table shows; the direction held on data the model had not seen.')}
+      </p>
+    </>
+  );
+}

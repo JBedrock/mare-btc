@@ -470,3 +470,5 @@ ul.legend-inline { list-style: none; padding: 0; }
 .score-facts > div { display: block; }
 .score-facts dt { white-space: normal; margin-bottom: 1px; }
 .score-facts dd { text-align: left; font-size: 1rem; }
+.table.bands-table td:first-child { white-space: normal; }
+.table.bands-table td:first-child .small { display: inline-block; line-height: 1.4; }
