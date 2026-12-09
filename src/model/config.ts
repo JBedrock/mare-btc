@@ -90,7 +90,7 @@ export interface MetricDef {
 /** Métricas lineares. As métricas de estrutura e ciclo usam regras próprias (scoring.ts). */
 const METRICS_PT: MetricDef[] = [
   // ---------------- Liquidez
-  { key: 'gliMom13', label: 'GLI: variação em 13 semanas', block: 'liquidez', weight: 0.3, x100: 3, x0: -2, unit: '%', help: 'Impulso da liquidez global. Pelo offset de ~91 dias, é o que tende a chegar ao BTC no próximo trimestre.' },
+  { key: 'gliMom13', label: 'GLI: variação em 13 semanas', block: 'liquidez', weight: 0.3, x100: 3, x0: -2, unit: '%', help: 'Impulso da liquidez global. Liquidez em alta costuma vir antes de retornos melhores, mas sem um prazo fixo.' },
   { key: 'gliDev26', label: 'GLI vs média de 26 semanas', block: 'liquidez', weight: 0.15, x100: 1.5, x0: -1.5, unit: '%', help: 'Tendência da liquidez: acima da média = expansão.' },
   { key: 'nfci', label: 'NFCI (condições financeiras)', block: 'liquidez', weight: 0.15, x100: -0.6, x0: 0.1, help: 'Índice do Fed de Chicago. Negativo = condições frouxas; acima de 0 = aperto.' },
   { key: 'nfciChg13', label: 'NFCI: variação em 13 semanas', block: 'liquidez', weight: 0.1, x100: -0.15, x0: 0.15, help: 'Direção das condições financeiras.' },
@@ -116,7 +116,7 @@ const METRICS_PT: MetricDef[] = [
 ];
 
 const METRIC_EN: Record<string, [string, string]> = {
-  gliMom13: ['GLI: 13-week change', 'Global liquidity momentum. Given the ~91-day lag, this is what tends to reach BTC over the next quarter.'],
+  gliMom13: ['GLI: 13-week change', 'Global liquidity momentum. Rising liquidity tends to come before better returns, but with no fixed delay.'],
   gliDev26: ['GLI vs 26-week average', 'Liquidity trend: above the average means expansion.'],
   nfci: ['NFCI (financial conditions)', 'Chicago Fed index. Negative = loose conditions; above 0 = tightening.'],
   nfciChg13: ['NFCI: 13-week change', 'Direction of financial conditions.'],

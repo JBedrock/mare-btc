@@ -465,8 +465,8 @@ export function LiquidityChart({ m }: { m: ModelOutput }) {
         </p>
         <p>
           {t(
-            'Nos dados deste app, a ligação mais forte entre liquidez e preço apareceu com 63 a 70 dias de atraso, e mesmo assim foi moderada. Ou seja: o atraso existe, mas não é fixo nem preciso. Use o gráfico para ver a direção da maré, não como um relógio que marca a data da próxima alta.',
-            'In this app’s data, the strongest link between liquidity and price appeared at a 63 to 70-day lag, and even then it was moderate. In other words, the lag exists, but it is neither fixed nor precise. Use the chart to see which way the tide is moving, not as a clock that marks the date of the next rally.',
+            'Nos testes com os dados deste app, de 2015 a 2026, nenhum atraso se destacou de forma confiável: o melhor mudava conforme o prazo analisado, e nenhum passou num teste que desconta a chance de achar um bom atraso por acaso. O deslocamento de 91 dias fica no gráfico só para facilitar a comparação visual. Use o gráfico para ver a direção da maré, não como um relógio que marca a data da próxima alta.',
+            'In tests with this app’s data, from 2015 to 2026, no lag stood out reliably: the best one changed with the horizon studied, and none passed a test that discounts the chance of finding a good lag by luck. The 91-day shift stays on the chart only to make the visual comparison easier. Use the chart to see which way the tide is moving, not as a clock that marks the date of the next rally.',
           )}
         </p>
       </div>

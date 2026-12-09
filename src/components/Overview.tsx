@@ -419,16 +419,16 @@ function Fundamentos() {
         <div>
           <h3>{t('A ideia que une tudo', 'The idea that ties it together')}</h3>
           <p>
-            {t('Preço barato e gráfico favorável dizem ', 'A cheap price and a favorable chart tell you ')}
-            <em>{t('onde', 'where')}</em>
-            {t(' comprar. É a liquidez que decide ', ' to buy. Liquidity decides ')}
-            <em>{t('quando', 'when')}</em>
-            {t(' a alta acontece.', ' the rally happens.')}
+            {t('Preço barato e gráfico favorável dizem se o momento é ', 'A cheap price and a favorable chart tell you whether the moment is ')}
+            <em>{t('caro ou barato', 'expensive or cheap')}</em>
+            {t('. A liquidez diz se o ambiente está ', '. Liquidity tells you whether the environment is ')}
+            <em>{t('a favor ou contra', 'for or against')}</em>
+            {t(' quem tem risco.', ' those holding risk.')}
           </p>
           <p>
             {t(
-              'Por isso a liquidez é o filtro principal do modelo. Ela é lida com três meses de antecedência, convenção usada por analistas de liquidez global; o atraso real varia, e nos dados do app ficou mais perto de dois meses.',
-              'That is why liquidity is the model’s main filter. It is read three months ahead, a convention among global liquidity analysts; the real lag varies, and in the app’s data it was closer to two months.',
+              'Nenhuma das duas marca a data da alta. Nos testes de 2015 a 2026, a liquidez em alta foi seguida, em média, por retornos melhores, mas o atraso mudou de um período para outro e não houve um prazo fixo, nem de três meses nem de dois. O uso que os dados sustentam é dosar o risco: mais exposição quando a liquidez cresce, menos quando ela encolhe.',
+              'Neither one marks the date of the rally. In tests from 2015 to 2026, rising liquidity was followed, on average, by better returns, but the lag changed from one period to another and there was no fixed delay, neither three months nor two. The use the data support is sizing risk: more exposure when liquidity grows, less when it shrinks.',
             )}
           </p>
         </div>
