@@ -367,25 +367,25 @@ function Fundamentos() {
   return (
     <section className="section" id="fundamentos">
       <div className="kicker">{t('Fundamentos', 'Foundations')}</div>
-      <h2>{t('Por que o modelo olha primeiro para a liquidez', 'Why the model looks at liquidity first')}</h2>
+      <h2>{t('Por que o modelo olha para a liquidez', 'Why the model looks at liquidity')}</h2>
       <div className="essay">
         <div>
-          <h3>{t('A premissa', 'The premise')}</h3>
+          <h3>{t('A hipótese', 'The hypothesis')}</h3>
           <p>
             {t(
-              'O preço do Bitcoin é, antes de tudo, um reflexo da quantidade de dinheiro disponível no mundo. Como a oferta é fixa em 21 milhões de moedas, ele se comporta como o ativo mais sensível à expansão e à contração dessa liquidez.',
-              'Bitcoin’s price is, above all, a reflection of how much money is available in the world. Because supply is fixed at 21 million coins, it behaves as the asset most sensitive to the expansion and contraction of that liquidity.',
+              'A quantidade de dinheiro disponível no mundo é uma das forças que movem o preço do Bitcoin. Como a oferta é fixa em 21 milhões de moedas, ele costuma reagir com força à expansão e à contração dessa liquidez.',
+              'The amount of money available in the world is one of the forces that move Bitcoin’s price. Because supply is fixed at 21 million coins, it tends to react strongly to the expansion and contraction of that liquidity.',
             )}
           </p>
           <p>
             {t(
-              'Quando o Fed, o Banco Central Europeu, o Banco do Japão e o crédito privado aumentam a liquidez, o excesso de dinheiro procura ativos escassos, e o Bitcoin sobe mais do que quase tudo. Quando a liquidez encolhe, ele cai mais do que quase tudo.',
-              'When the Fed, the European Central Bank, the Bank of Japan and private credit add liquidity, the excess money looks for scarce assets, and Bitcoin rises more than almost anything. When liquidity shrinks, it falls more than almost anything.',
+              'Quando o Fed, o Banco Central Europeu, o Banco do Japão e o crédito privado aumentam a liquidez, parte do dinheiro procura ativos escassos, e o Bitcoin tende a subir. Quando a liquidez encolhe, tende a cair. A relação é real, mas parcial: nos testes, ela explica uma fração pequena do movimento do preço.',
+              'When the Fed, the European Central Bank, the Bank of Japan and private credit add liquidity, part of the money looks for scarce assets, and Bitcoin tends to rise. When liquidity shrinks, it tends to fall. The relationship is real but partial: in tests, it explains a small fraction of the price’s moves.',
             )}
           </p>
         </div>
         <div>
-          <h3>{t('A história que sustenta a premissa', 'The history behind the premise')}</h3>
+          <h3>{t('O que a história mostra', 'What history shows')}</h3>
           <p>
             {t(
               'O Bitcoin nasceu em janeiro de 2009, no meio da crise financeira, quando os bancos centrais começaram a criar dinheiro em escala inédita para salvar o sistema (o chamado afrouxamento quantitativo).',
@@ -394,8 +394,8 @@ function Fundamentos() {
           </p>
           <p>
             {t(
-              'Em 2020, os bancos centrais injetaram trilhões de dólares contra a pandemia, e o BTC saiu de cerca de US$ 5 mil para quase US$ 69 mil. Em 2022, o Fed subiu os juros de perto de zero para mais de 4% e passou a enxugar o próprio balanço, e o BTC perdeu mais de 75%. Em 2024, os ETFs à vista abriram a porta para o dinheiro institucional, mas não mudaram a regra.',
-              'In 2020, central banks injected trillions of dollars against the pandemic, and BTC went from about $5,000 to nearly $69,000. In 2022, the Fed raised rates from near zero to over 4% and began shrinking its balance sheet, and BTC lost more than 75%. In 2024, spot ETFs opened the door to institutional money, but did not change the rule.',
+              'Em 2020, os bancos centrais injetaram trilhões de dólares contra a pandemia, e o BTC saiu de cerca de US$ 5 mil para quase US$ 69 mil. Em 2022, o Fed subiu os juros de perto de zero para mais de 4% e passou a enxugar o próprio balanço, e o BTC perdeu mais de 75%. Em 2024, o BTC subiu com a liquidez ainda fraca, puxado pelos ETFs à vista: a liquidez ajuda, mas não é a única força.',
+              'In 2020, central banks injected trillions of dollars against the pandemic, and BTC went from about $5,000 to nearly $69,000. In 2022, the Fed raised rates from near zero to over 4% and began shrinking its balance sheet, and BTC lost more than 75%. In 2024, BTC rose with liquidity still weak, pulled by spot ETFs: liquidity helps, but it is not the only force.',
             )}
           </p>
         </div>

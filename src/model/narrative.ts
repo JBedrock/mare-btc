@@ -239,17 +239,17 @@ export function generateNarrative(m: Input): Narrative {
   const liqTiming =
     Lq.direction === 'contracao'
       ? t(
-          `A liquidez global caiu ${pct(Lq.mom13)} em 3 meses. Como a liquidez costuma levar alguns meses para chegar ao preço, isso tende a pesar até ${monthYear(Lq.horizonDate)}.`,
-          `Global liquidity fell ${pct(Lq.mom13)} over 3 months. Since liquidity usually takes a few months to reach price, this is likely to weigh on price until ${monthYear(Lq.horizonDate)}.`,
+          `A liquidez global caiu ${pct(Lq.mom13)} em 3 meses. Liquidez em queda costuma pesar sobre o BTC, mas sem prazo fixo.`,
+          `Global liquidity fell ${pct(Lq.mom13)} over 3 months. Falling liquidity tends to weigh on BTC, but with no fixed timing.`,
         )
       : Lq.direction === 'expansao'
         ? t(
-            `A liquidez global subiu ${pct(Lq.mom13)} em 3 meses. Como a liquidez costuma levar alguns meses para chegar ao preço, isso tende a ajudar até ${monthYear(Lq.horizonDate)}.`,
-            `Global liquidity rose ${pct(Lq.mom13)} over 3 months. Since liquidity usually takes a few months to reach price, this is likely to help until ${monthYear(Lq.horizonDate)}.`,
+            `A liquidez global subiu ${pct(Lq.mom13)} em 3 meses. Liquidez em alta costuma ajudar o BTC, mas sem prazo fixo.`,
+            `Global liquidity rose ${pct(Lq.mom13)} over 3 months. Rising liquidity tends to help BTC, but with no fixed timing.`,
           )
         : t(
-            `A liquidez global ficou quase estável em 3 meses (${pct(Lq.mom13)}). Sem impulso claro até ${monthYear(Lq.horizonDate)}${Lq.lowIsLatest ? ', e ela ainda não deu sinal de virada' : ''}.`,
-            `Global liquidity was nearly flat over 3 months (${pct(Lq.mom13)}). No clear push until ${monthYear(Lq.horizonDate)}${Lq.lowIsLatest ? ', and it has not yet shown signs of turning' : ''}.`,
+            `A liquidez global ficou quase estável em 3 meses (${pct(Lq.mom13)}): sem impulso claro${Lq.lowIsLatest ? ', e ela ainda não deu sinal de virada' : ''}.`,
+            `Global liquidity was nearly flat over 3 months (${pct(Lq.mom13)}): no clear push${Lq.lowIsLatest ? ', and it has not yet shown signs of turning' : ''}.`,
           );
 
   // ---------------------------------------------------------------- resumo em linguagem simples
@@ -330,8 +330,8 @@ export function generateNarrative(m: Input): Narrative {
         kind: 'base',
         title: t('Preço de lado, com novos testes de fundo', 'Sideways price, with new bottom tests'),
         body: t(
-          `O preço oscila entre ${usdK(s1.value)} e ${usdK(r1?.value)} por semanas ou meses. Com ${liqWord}, uma alta sustentada antes de ${monthYear(Lq.horizonDate)} é pouco provável.`,
-          `Price swings between ${usdK(s1.value)} and ${usdK(r1?.value)} for weeks or months. With ${liqWord}, a sustained rally before ${monthYear(Lq.horizonDate)} is unlikely.`,
+          `O preço oscila entre ${usdK(s1.value)} e ${usdK(r1?.value)} por semanas ou meses. Com ${liqWord}, uma alta sustentada é menos provável enquanto isso não mudar.`,
+          `Price swings between ${usdK(s1.value)} and ${usdK(r1?.value)} for weeks or months. With ${liqWord}, a sustained rally is less likely until that changes.`,
         ),
         meaning: t('Fases assim costumam ser longas. Comprar aos poucos tende a dar um bom preço médio.', 'Phases like this tend to be long. Buying gradually tends to give a good average price.'),
         signals: [

@@ -410,12 +410,12 @@ export function LiquidityChart({ m }: { m: ModelOutput }) {
   );
   return (
     <section className="section chart-section" id="grafico-liquidez">
-      <h2>{t('Liquidez global, adiantada 3 meses, e o preço do BTC', 'Global liquidity, shifted 3 months ahead, and BTC price')}</h2>
+      <h2>{t('Liquidez global e o preço do BTC', 'Global liquidity and BTC price')}</h2>
       <KeyRow
         items={[
           { label: t('Preço do BTC', 'BTC price'), color: pal.ink, kind: 'thick' },
           { label: t('Liquidez global, deslocada 91 dias para a frente', 'Global liquidity, shifted 91 days ahead'), color: pal.blue, kind: 'thick' },
-          { label: t('Depois da linha tracejada (hoje): liquidez que ainda deve chegar ao preço', 'After the dashed line (today): liquidity still expected to reach price'), color: pal.blue, kind: 'area' },
+          { label: t('Depois da linha tracejada (hoje): liquidez das últimas 13 semanas, deslocada', 'After the dashed line (today): liquidity from the last 13 weeks, shifted'), color: pal.blue, kind: 'area' },
         ]}
       />
       <div className="panels">
@@ -445,16 +445,16 @@ export function LiquidityChart({ m }: { m: ModelOutput }) {
       <p className="chart-note">
         <strong>{t('Como ler.', 'How to read.')}</strong>{' '}
         {t(
-          'Em cima, o preço do BTC. Embaixo, o dinheiro em circulação no mundo: quanto os bancos centrais dos EUA, da Europa e do Japão injetam no sistema, mais o dinheiro na economia americana (M2). Compare a direção das duas linhas: quando a de baixo sobe, a de cima costuma subir alguns meses depois.',
-          'Top, BTC price. Bottom, the money circulating in the world: how much the central banks of the US, Europe and Japan inject into the system, plus the money in the US economy (M2). Compare the direction of the two lines: when the bottom one rises, the top one usually rises a few months later.',
+          'Em cima, o preço do BTC. Embaixo, o dinheiro em circulação no mundo: quanto os bancos centrais dos EUA, da Europa e do Japão injetam no sistema, mais o dinheiro na economia americana (M2). Compare a direção das duas linhas: períodos de liquidez em alta costumam coincidir com preço em alta, mas há exceções longas, e o intervalo entre uma e outra muda.',
+          'Top, BTC price. Bottom, the money circulating in the world: how much the central banks of the US, Europe and Japan inject into the system, plus the money in the US economy (M2). Compare the direction of the two lines: periods of rising liquidity often coincide with a rising price, but there are long exceptions, and the gap between the two changes.',
         )}
       </p>
       <div className="aside-note">
-        <h3>{t('Por que 91 dias?', 'Why 91 days?')}</h3>
+        <h3>{t('Por que a linha está deslocada 91 dias?', 'Why is the line shifted 91 days?')}</h3>
         <p>
           {t(
-            'Dinheiro novo não chega ao preço do Bitcoin no mesmo dia. Quando um banco central injeta recursos, eles passam primeiro pelos bancos, pelo crédito e pelos títulos, e só depois chegam aos ativos de risco. Por isso a linha da liquidez foi empurrada para a frente: o que aparece hoje no painel de baixo é a liquidez de três meses atrás, e o que aparece depois da linha tracejada é a liquidez que já aconteceu, mas ainda não deveria ter chegado ao preço.',
-            'New money does not reach Bitcoin’s price on the same day. When a central bank injects funds, they pass first through banks, credit and bonds, and only later reach risk assets. That is why the liquidity line is pushed forward: what the bottom panel shows today is liquidity from three months ago, and what appears after the dashed line is liquidity that has already happened but should not yet have reached price.',
+            'Dinheiro novo não chega ao preço do Bitcoin no mesmo dia: passa primeiro pelos bancos, pelo crédito e pelos títulos. Por isso muitos analistas desenham a liquidez empurrada para a frente, e o gráfico faz o mesmo: o que aparece hoje no painel de baixo é a liquidez de três meses atrás, e o que aparece depois da linha tracejada é a liquidez das últimas 13 semanas.',
+            'New money does not reach Bitcoin’s price on the same day: it passes first through banks, credit and bonds. That is why many analysts draw liquidity pushed forward, and the chart does the same: what the bottom panel shows today is liquidity from three months ago, and what appears after the dashed line is liquidity from the last 13 weeks.',
           )}
         </p>
         <p>

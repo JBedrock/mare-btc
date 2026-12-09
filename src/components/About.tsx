@@ -17,8 +17,8 @@ export function About() {
         <h3>{t('Por que "Maré"', 'Why "Tide"')}</h3>
         <p>
           {t(
-            'A ideia central do modelo é que o Bitcoin não sobe nem cai sozinho: ele é levado pela liquidez global, o volume de dinheiro que os bancos centrais e o sistema financeiro colocam ou retiram do mundo. Funciona como a maré. Quando a liquidez enche, ela levanta os preços dos ativos de risco, e o Bitcoin costuma ser um dos que mais sobem. Quando a liquidez vaza, nenhum barco fica de pé por muito tempo.',
-            'In Portuguese the app is called "Maré", the word for tide. The model’s central idea is that Bitcoin does not rise or fall on its own: it is carried by global liquidity, the volume of money that central banks and the financial system add to or remove from the world. It works like the tide. When liquidity rises, it lifts the prices of risk assets, and Bitcoin is usually among those that rise the most. When liquidity ebbs, no boat stays afloat for long.',
+            'O modelo parte de uma hipótese: a liquidez global, o volume de dinheiro que os bancos centrais e o sistema financeiro colocam ou retiram do mundo, funciona como uma maré para os ativos de risco. Quando ela enche, tende a levantar os preços, e o Bitcoin costuma estar entre os que mais sobem. Quando ela vaza, tende a pesar. A maré não explica tudo: é uma das forças que movem o preço, ao lado da demanda de investidores, das notícias e do próprio ciclo do Bitcoin.',
+            'In Portuguese the app is called "Maré", the word for tide. The model starts from a hypothesis: global liquidity, the volume of money that central banks and the financial system add to or remove from the world, works like a tide for risk assets. When it rises, it tends to lift prices, and Bitcoin is usually among those that rise the most. When it ebbs, it tends to weigh. The tide does not explain everything: it is one of the forces that move the price, alongside investor demand, news and Bitcoin’s own cycle.',
           )}
         </p>
         <p>
@@ -29,7 +29,8 @@ export function About() {
         </p>
         <p>
           {t('O nome resume a regra principal do modelo: ', 'The name sums up the model’s main rule: ')}
-          <strong>{t('sem maré de liquidez, não há alta sustentável', 'without a tide of liquidity, there is no sustainable rally')}</strong>.
+          <strong>{t('sem liquidez a favor, o modelo não confirma uma fase de alta', 'without supportive liquidity, the model does not confirm a rally phase')}</strong>.{' '}
+          {t('É uma regra de prudência, não uma lei do mercado: o Bitcoin já subiu com liquidez fraca, como em 2024.', 'It is a prudence rule, not a law of the market: Bitcoin has risen with weak liquidity, as in 2024.')}
         </p>
 
         <h3>{t('O que o app faz', 'What the app does')}</h3>

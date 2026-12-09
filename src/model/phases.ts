@@ -49,7 +49,7 @@ const PHASE_DETAIL_PT: Record<PhaseId, { what: string; enter: string; exit: stri
   },
   transicao: {
     what: 'É a fase de sinais mistos entre duas fases claras. Pode ser a saída do fundo (o preço se recupera, mas a liquidez ainda não confirma a alta) ou o começo da queda depois de um topo (o preço perde a tendência, mas ainda não está barato). O painel diz qual das duas é pelo nome: "saindo da acumulação" ou "pós-topo".',
-    enter: 'Tudo o que não se encaixa nas outras três fases. O caso mais comum: o preço está em tendência de alta, mas a nota de liquidez global está abaixo de 50. Pelo princípio do modelo, sem liquidez não há alta sustentável, então ele não confirma Markup.',
+    enter: 'Tudo o que não se encaixa nas outras três fases. O caso mais comum: o preço está em tendência de alta, mas a nota de liquidez global está abaixo de 50. Por regra de prudência, sem liquidez a favor o modelo não confirma Markup.',
     exit: 'Vai para Markup quando a liquidez passa de 50 com o preço em alta. Vai para Acumulação quando o preço volta para perto do custo médio. Vai para Distribuição se o MVRV passar do limite de topo (o menor entre 2,6 e 80% do MVRV do topo anterior).',
     posture: 'Saindo da acumulação: manteria o que já comprou e seguiria comprando em ritmo reduzido (0,75×). Pós-topo: ficaria na defensiva, com compras mínimas (0,25×) e muito dinheiro guardado para a próxima acumulação.',
     history: 'Mai a out/2021 (pós-topo), fev a nov/2024 (alta sem liquidez suficiente para confirmar), set/2025 a fev/2026 (pós-topo da máxima de US$ 126 mil) e o repique de ago a nov/2026.',
@@ -99,7 +99,7 @@ const PHASE_DETAIL_EN: Record<PhaseId, { what: string; enter: string; exit: stri
   },
   transicao: {
     what: 'The mixed-signal phase between two clear phases. It can be the exit from a bottom (price recovers, but liquidity does not yet confirm the rally) or the start of a decline after a top (price loses its trend but is not cheap yet). The dashboard tells which one by name: "leaving accumulation" or "post-top".',
-    enter: 'Anything that does not fit the other three phases. The most common case: price is in an uptrend, but the global liquidity score is below 50. Following the model’s principle, without liquidity there is no sustainable rally, so it does not confirm Markup.',
+    enter: 'Anything that does not fit the other three phases. The most common case: price is in an uptrend, but the global liquidity score is below 50. As a prudence rule, without supportive liquidity the model does not confirm Markup.',
     exit: 'Moves to Markup when liquidity rises above 50 with price rising. Moves to Accumulation when price returns close to the average cost. Moves to Distribution if MVRV rises above the top threshold (the lower of 2.6 and 80% of the previous top’s MVRV).',
     posture: 'Leaving accumulation: it would keep what it bought and keep buying at a reduced pace (0.75×). Post-top: it would turn defensive, with minimal buying (0.25×) and plenty of cash saved for the next accumulation.',
     history: 'May to Oct 2021 (post-top), Feb to Nov 2024 (rally without enough liquidity to confirm), Sep 2025 to Feb 2026 (post-top after the $126k high) and the Aug to Nov 2026 bounce.',

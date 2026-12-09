@@ -73,7 +73,7 @@ export function Limits({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
           <h3 className="use-title">{t('Para que não serve', 'What it is not for')}</h3>
           <ul className="bullets">
             <Item title={t('Operações de curto prazo.', 'Short-term trading.')}>
-              {t('O modelo é semanal e olha meses à frente. Não diz nada sobre amanhã ou a próxima semana.', 'The model is weekly and looks months ahead. It says nothing about tomorrow or next week.')}
+              {t('O modelo descreve o estado do mercado uma vez por semana. Não diz nada sobre amanhã ou a próxima semana.', 'The model describes the state of the market once a week. It says nothing about tomorrow or next week.')}
             </Item>
             <Item title={t('Acertar o fundo ou o topo exato.', 'Calling the exact bottom or top.')}>
               {t(
@@ -142,8 +142,8 @@ export function Limits({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
                   'The 480–620 day window after the halving and the 80% of the previous top’s MVRV threshold were chosen by looking at the 2017, 2021 and 2025 tops. Only the next cycle will confirm whether they work.',
                 )}
               </Item>
-              <Item title={t('O atraso de 91 dias é uma média.', 'The 91-day lag is an average.')}>
-                {t('Nos dados do app, a relação mais forte apareceu com 63 a 70 dias, e mesmo assim é moderada.', 'In the app’s data, the strongest relationship appeared at 63 to 70 days, and even then it is moderate.')}
+              <Item title={t('A liquidez não tem prazo fixo.', 'Liquidity has no fixed lag.')}>
+                {t('Nos testes de 2015 a 2026, liquidez em alta veio antes de retornos melhores em média, mas o atraso mudou com o período e nenhum se sustentou de forma confiável. A previsão de retorno feita só com ela errou mais que a média histórica, por causa de 2020.', 'In tests from 2015 to 2026, rising liquidity came before better returns on average, but the lag changed with the period and none held up reliably. A return forecast made with it alone missed by more than the historical average, because of 2020.')}
               </Item>
               <Item title={t('Wyckoff simplificado.', 'Simplified Wyckoff.')}>
                 {t('O app detecta o intervalo de preço e o "spring", mas não rotula todos os eventos do método nem usa volume.', 'The app detects the price range and the "spring", but does not label every event of the method or use volume.')}
