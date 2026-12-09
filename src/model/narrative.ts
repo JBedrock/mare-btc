@@ -216,10 +216,10 @@ export function generateNarrative(m: Input): Narrative {
         : t('o dinheiro em circulação no mundo não está crescendo', 'the money circulating in the world is not growing');
   const flowWord =
     flows >= 60
-      ? t('os grandes compradores, como os ETFs, estão comprando', 'large buyers such as ETFs are buying')
+      ? t('os investidores estão colocando dinheiro nos ETFs de bitcoin', 'investors are putting money into bitcoin ETFs')
       : flows >= 40
         ? t('compradores e vendedores estão equilibrados', 'buyers and sellers are balanced')
-        : t('os grandes investidores, como os ETFs, estão vendendo', 'large investors such as ETFs are selling');
+        : t('os investidores estão tirando dinheiro dos ETFs de bitcoin', 'investors are pulling money out of bitcoin ETFs');
 
   // o que o modelo faria (condicional)
   const paceText =
@@ -510,7 +510,7 @@ export function generateNarrative(m: Input): Narrative {
       });
     if (rule.kind === 'fluxos')
       ifInvalidated.push({
-        title: t('Se os grandes investidores venderem forte', 'If large investors sell heavily'),
+        title: t('Se os investidores tirarem muito dinheiro dos ETFs', 'If investors pull a lot of money out of ETFs'),
         steps: [
           t('O modelo esperaria pelo menos duas semanas antes de usar o dinheiro guardado.', 'The model would wait at least two weeks before using cash.'),
           t('Esperaria as vendas dos ETFs perto de zero e moedas voltando a sair das corretoras.', 'It would wait for ETF selling to approach zero and coins to start leaving exchanges again.'),

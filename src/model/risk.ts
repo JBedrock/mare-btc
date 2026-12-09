@@ -73,7 +73,7 @@ export function posture(_p: PhasePoint, s: ScoreResult, _r: WeeklyRow): Posture 
   );
   if (sc < 40)
     return {
-      title: t('Nota baixa: posição menor', 'Low score: smaller position'),
+      title: t('Nota baixa: DCA reduzido', 'Low score: reduced DCA'),
       dcaMultiplier: 0.5,
       cashReserve: [40, 50],
       profitTaking: null,
@@ -85,7 +85,7 @@ export function posture(_p: PhasePoint, s: ScoreResult, _r: WeeklyRow): Posture 
     };
   if (sc < 60)
     return {
-      title: t('Nota neutra: ritmo normal', 'Neutral score: normal pace'),
+      title: t('Nota neutra: DCA em ritmo normal', 'Neutral score: DCA at normal pace'),
       dcaMultiplier: 1,
       cashReserve: [25, 35],
       profitTaking: null,
@@ -96,7 +96,7 @@ export function posture(_p: PhasePoint, s: ScoreResult, _r: WeeklyRow): Posture 
       ],
     };
   return {
-    title: t('Nota alta: posição maior', 'High score: larger position'),
+    title: t('Nota alta: DCA acelerado', 'High score: accelerated DCA'),
     dcaMultiplier: 1.5,
     cashReserve: [10, 20],
     profitTaking: null,
