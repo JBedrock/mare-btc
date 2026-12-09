@@ -43,6 +43,8 @@ interface Input {
   posture: Posture;
   invalidation: InvalidationRule[];
   liquidity: LiquidityOutlook;
+  /** limite de MVRV para Distribuição na data (o menor entre 2,6 e 80% do MVRV do topo anterior) */
+  distLimit: number;
 }
 
 // ---------------------------------------------------------------- formatação
@@ -435,7 +437,7 @@ export function generateNarrative(m: Input): Narrative {
         {
           kind: 'alta',
           title: t('Aceleração para a euforia', 'Acceleration into euphoria'),
-          body: t(`O MVRV pode subir para 2,6–3, faixa dos topos anteriores. Teto da tendência hoje: ${usdK(r.plTop)}.`, `MVRV could rise to 2.6–3, the range of previous tops. Trend ceiling today: ${usdK(r.plTop)}.`),
+          body: t(`O MVRV pode subir até o limite de topo deste ciclo (${num(m.distLimit)}); os últimos topos vieram cada vez mais baixos. Teto da tendência hoje: ${usdK(r.plTop)}.`, `MVRV could rise to this cycle’s top threshold (${num(m.distLimit)}); recent tops have come ever lower. Trend ceiling today: ${usdK(r.plTop)}.`),
           meaning: t('Hora de ter o plano de venda parcial pronto.', 'Time to have the partial selling plan ready.'),
           signals: [t('Funding alto por semanas', 'High funding for weeks'), t('MVRV acima de 2,3', 'MVRV above 2.3')],
         },
@@ -528,7 +530,7 @@ export function generateNarrative(m: Input): Narrative {
     if (rule.id === 'mvrv')
       ifInvalidated.push(
         p.phase === 'markup'
-          ? { title: t('Se o MVRV passar de 2,6', 'If MVRV rises above 2.6'), steps: [t('O modelo pararia de comprar e começaria a vender em etapas.', 'The model would stop buying and start selling in steps.')] }
+          ? { title: t(`Se o MVRV passar de ${num(m.distLimit)}`, `If MVRV rises above ${num(m.distLimit)}`), steps: [t('O modelo pararia de comprar e começaria a vender em etapas.', 'The model would stop buying and start selling in steps.')] }
           : { title: t('Se o topo não se confirmar', 'If the top is not confirmed'), steps: [t('O modelo manteria a posição e voltaria a comprar pouco nas quedas.', 'The model would hold the position and resume small purchases on dips.')] },
       );
   }
@@ -548,7 +550,7 @@ export function generateNarrative(m: Input): Narrative {
     r.etf30 != null
       ? t(`Fluxo dos ETFs (hoje ${r.etf30 >= 0 ? '+' : '−'}${int(r.etf30)} BTC em 30 dias).`, `ETF flows (today ${r.etf30 >= 0 ? '+' : '−'}${int(r.etf30)} BTC over 30 days).`)
       : t('Fluxo das corretoras.', 'Exchange flows.'),
-    t(`MVRV (hoje ${num(r.mvrv)}): abaixo de 1 é zona de fundo; acima de 2,6, de topo.`, `MVRV (today ${num(r.mvrv)}): below 1 is a bottom zone; above 2.6, a top zone.`),
+    t(`MVRV (hoje ${num(r.mvrv)}): abaixo de 1 é zona de fundo; acima de ${num(m.distLimit)}, de topo neste ciclo.`, `MVRV (today ${num(r.mvrv)}): below 1 is a bottom zone; above ${num(m.distLimit)}, a top zone this cycle.`),
   ];
 
   return {

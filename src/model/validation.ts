@@ -17,6 +17,7 @@ import { runBacktest, type BacktestResult } from './backtest';
 import { BLOCKS, METRICS, PHASE_RULES, type BlockId, type MetricDef } from './config';
 import { buildFrame, type WeeklyRow } from './indicators';
 import { applyHysteresis, rawPhase, type PhaseId, type PhasePoint, type PhaseRules } from './phases';
+import { cycleContext, cycleReport } from './cycles';
 import { scoreRow, type ScoreResult, type ScoringConfig } from './scoring';
 import { DAY, toTime } from './series';
 import { t } from '../i18n';
@@ -189,7 +190,8 @@ export function runValidation(snap: Snapshot, current: { rows: WeeklyRow[]; scor
     mvrvAccumulation: quantile(mv, 0.3),
     mvrvAccumulationImmediate: quantile(mv, 0.1),
   };
-  const checks = rows.map((r, i) => rawPhase(r, scores[i], { rules, useHolderCost: false }));
+  const cycleCtx = cycleContext(rows, cycleReport(snap));
+  const checks = rows.map((r, i) => rawPhase(r, scores[i], { rules, useHolderCost: false, cycle: cycleCtx[i], clock: 'honest' }));
   const phases = applyHysteresis(rows, checks, { rules, postTopFilter: false });
 
   // 5) teste em 2021–2026

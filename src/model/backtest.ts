@@ -40,7 +40,7 @@ export interface GroupStats {
 }
 
 export interface StrategyResult {
-  id: 'dca' | 'modelo' | 'fixa';
+  id: 'dca' | 'modelo' | 'fixa' | 'guiado';
   label: string;
   invested: number;
   finalValue: number;
@@ -70,6 +70,8 @@ export interface BacktestResult {
   byPhase: GroupStats[];
   baseline: GroupStats; // todas as semanas
   strategies: StrategyResult[];
+  /** multiplicador médio da parcela no DCA guiado */
+  avgMultiplier: number;
   avgBtcShare: number; // fatia média em BTC da postura do modelo (%)
   years: YearRow[];
   falseMarkups: { from: string; to: string; weeks: number; ret26: number | null }[];
@@ -136,6 +138,8 @@ export function runBacktest(rows: WeeklyRow[], scores: ScoreResult[], phases: Ph
     return 1 - (post.cashReserve[0] + post.cashReserve[1]) / 200;
   };
   const targets = idx.map(target);
+  // multiplicador da parcela semanal pela postura (0 = pausa, 1 = normal, 1,5 = acelerado)
+  const mults = idx.map((i) => posture(phases[i], scores[i], rows[i]).dcaMultiplier);
   const avgTarget = targets.reduce((a, b) => a + b, 0) / targets.length;
   const simulate = (id: StrategyResult['id']): StrategyResult => {
     let btc = 0;
@@ -152,7 +156,10 @@ export function runBacktest(rows: WeeklyRow[], scores: ScoreResult[], phases: Ph
       cash += 100;
       let trade = 0; // em dinheiro: + compra, − venda
       if (id === 'dca') trade = cash;
-      else {
+      else if (id === 'guiado') {
+        // DCA guiado: nunca vende. Compra 100 × multiplicador por semana, limitado ao caixa acumulado.
+        trade = Math.min(cash, 100 * mults[k]);
+      } else {
         const share = id === 'modelo' ? targets[k] : avgTarget;
         const total = btc * p + cash;
         const gap = total * share - btc * p;
@@ -173,6 +180,7 @@ export function runBacktest(rows: WeeklyRow[], scores: ScoreResult[], phases: Ph
       dca: t('Compra fixa de BTC toda semana', 'Buying BTC every week'),
       modelo: t('Seguindo as regras do modelo', 'Following the model’s rules'),
       fixa: t(`Fatia fixa de ${Math.round(avgTarget * 100)}% em BTC`, `Fixed ${Math.round(avgTarget * 100)}% in BTC`),
+      guiado: t('DCA guiado pelo modelo (nunca vende)', 'Model-guided DCA (never sells)'),
     } as const;
     return {
       id,
@@ -187,7 +195,8 @@ export function runBacktest(rows: WeeklyRow[], scores: ScoreResult[], phases: Ph
       series,
     };
   };
-  const strategies = [simulate('dca'), simulate('modelo'), simulate('fixa')];
+  const strategies = [simulate('dca'), simulate('modelo'), simulate('fixa'), simulate('guiado')];
+  const avgMultiplier = mults.reduce((a, b) => a + b, 0) / mults.length;
   const avgBtcShare = avgTarget * 100;
 
   // ------------------------------------------------ por ano
@@ -238,6 +247,7 @@ export function runBacktest(rows: WeeklyRow[], scores: ScoreResult[], phases: Ph
     byPhase,
     baseline,
     strategies,
+    avgMultiplier,
     avgBtcShare,
     years,
     falseMarkups,

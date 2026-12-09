@@ -11,6 +11,7 @@ import { Limits } from './components/Limits';
 import { Indicators } from './components/Indicators';
 import { Overview } from './components/Overview';
 import { Positioning } from './components/Positioning';
+import { Strategies } from './components/Strategies';
 import { loadSnapshot } from './data/load';
 import type { Snapshot } from './data/types';
 import { initialLang, saveLang, setLang, t, type Lang } from './i18n';
@@ -18,7 +19,7 @@ import { fmtDate, fmtNum } from './lib/format';
 import { runModel } from './model';
 import { LOGO_EN, LOGO_PT } from './brand/logo';
 
-const TAB_IDS = ['sobre', 'painel', 'graficos', 'indicadores', 'posicionamento', 'historico', 'como-ler', 'limites'] as const;
+const TAB_IDS = ['sobre', 'painel', 'graficos', 'indicadores', 'posicionamento', 'historico', 'estrategias', 'como-ler', 'limites'] as const;
 type TabId = (typeof TAB_IDS)[number];
 const tabLabel = (id: TabId) =>
   ({
@@ -27,6 +28,7 @@ const tabLabel = (id: TabId) =>
     indicadores: t('Indicadores', 'Indicators'),
     posicionamento: t('O que o modelo faria', 'What the model would do'),
     historico: t('12 anos', '12 years'),
+    estrategias: t('Estratégias', 'Strategies'),
     'como-ler': t('Como ler', 'How to read'),
     limites: t('Limites', 'Limits'),
     sobre: t('Sobre', 'About'),
@@ -215,6 +217,7 @@ export default function App() {
             {tab === 'indicadores' && <Indicators m={model} />}
             {tab === 'posicionamento' && <Positioning m={model} />}
             {tab === 'historico' && snap && <History m={model} snap={snap} />}
+            {tab === 'estrategias' && snap && <Strategies m={model} snap={snap} />}
             {tab === 'como-ler' && <HowToRead />}
             {tab === 'limites' && snap && <Limits m={model} snap={snap} />}
             {tab === 'sobre' && <About />}

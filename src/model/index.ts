@@ -1,3 +1,4 @@
+import { PHASE_RULES } from './config';
 /**
  * Ponto de entrada do modelo: snapshot bruto -> saída completa para o app.
  */
@@ -6,6 +7,7 @@ import { LIQUIDITY_LAG_DAYS } from './config';
 import { buildFrame, type WeeklyRow } from './indicators';
 import { generateNarrative, type Narrative } from './narrative';
 import { applyHysteresis, rawPhase, type PhasePoint } from './phases';
+import { cycleContext, cycleReport } from './cycles';
 import { runBacktest, type BacktestResult } from './backtest';
 import { invalidationRules, keyLevels, posture, type InvalidationRule, type KeyLevels, type Posture } from './risk';
 import { scoreBand, scoreRow, type ScoreResult } from './scoring';
@@ -60,7 +62,8 @@ export function liquidityOutlook(rows: WeeklyRow[]): LiquidityOutlook {
 export function runModel(snapshot: Snapshot): ModelOutput {
   const rows = buildFrame(snapshot);
   const scores = rows.map((r) => scoreRow(r));
-  const checks = rows.map((r, i) => rawPhase(r, scores[i]));
+  const cycleCtx = cycleContext(rows, cycleReport(snapshot));
+  const checks = rows.map((r, i) => rawPhase(r, scores[i], { cycle: cycleCtx[i], clock: 'fixed' }));
   const phases = applyHysteresis(rows, checks);
   const phasesNoFilter = applyHysteresis(rows, checks, { postTopFilter: false });
   const n = rows.length - 1;
@@ -69,7 +72,9 @@ export function runModel(snapshot: Snapshot): ModelOutput {
   const phase = phases[n];
   const levels = keyLevels(row);
   const post = posture(phase, score, row);
-  const invalidation = invalidationRules(phase, score, row, levels);
+  const prevTopNow = cycleCtx[cycleCtx.length - 1].prevTopMvrv;
+  const distLimit = prevTopNow != null ? Math.min(PHASE_RULES.mvrvDistribution, PHASE_RULES.mvrvTopFactor * prevTopNow) : PHASE_RULES.mvrvDistribution;
+  const invalidation = invalidationRules(phase, score, row, levels, distLimit);
   const liquidity = liquidityOutlook(rows);
   const band = scoreBand(score.total);
   // comparação com o fechamento de ~7 dias antes (a última linha pode ser uma semana parcial)
@@ -85,6 +90,7 @@ export function runModel(snapshot: Snapshot): ModelOutput {
     posture: post,
     invalidation,
     liquidity,
+    distLimit,
   };
   return {
     ...base,

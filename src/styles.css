@@ -443,3 +443,10 @@ details p { margin-top: 8px; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .tabs a { justify-content: center; text-align: center; padding: 9px 8px; }
 }
+
+ul.legend-inline { list-style: none; padding: 0; }
+.table thead th.group { text-align: center; border-bottom: 1px solid var(--hair); color: var(--ink); }
+.table thead tr:first-child th[rowspan] { vertical-align: bottom; }
+.cycles-table td { white-space: nowrap; }
+.table.cycles-table th, .table.cycles-table th.num { white-space: normal; max-width: 130px; line-height: 1.35; vertical-align: bottom; letter-spacing: 0.08em; }
+.cycles-table td .xsmall { white-space: nowrap; }

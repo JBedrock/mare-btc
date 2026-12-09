@@ -10,6 +10,7 @@
 import { PHASE_RULES } from './config';
 import { isEn, t } from '../i18n';
 import type { WeeklyRow } from './indicators';
+import type { CycleCtx } from './cycles';
 import type { ScoreResult } from './scoring';
 
 export type PhaseId = 'acumulacao' | 'transicao' | 'markup' | 'distribuicao';
@@ -49,20 +50,20 @@ const PHASE_DETAIL_PT: Record<PhaseId, { what: string; enter: string; exit: stri
   transicao: {
     what: 'É a fase de sinais mistos entre duas fases claras. Pode ser a saída do fundo (o preço se recupera, mas a liquidez ainda não confirma a alta) ou o começo da queda depois de um topo (o preço perde a tendência, mas ainda não está barato). O painel diz qual das duas é pelo nome: "saindo da acumulação" ou "pós-topo".',
     enter: 'Tudo o que não se encaixa nas outras três fases. O caso mais comum: o preço está em tendência de alta, mas a nota de liquidez global está abaixo de 50. Pelo princípio do modelo, sem liquidez não há alta sustentável, então ele não confirma Markup.',
-    exit: 'Vai para Markup quando a liquidez passa de 50 com o preço em alta. Vai para Acumulação quando o preço volta para perto do custo médio. Vai para Distribuição se o MVRV passar de 2,6.',
+    exit: 'Vai para Markup quando a liquidez passa de 50 com o preço em alta. Vai para Acumulação quando o preço volta para perto do custo médio. Vai para Distribuição se o MVRV passar do limite de topo (o menor entre 2,6 e 80% do MVRV do topo anterior).',
     posture: 'Saindo da acumulação: manteria o que já comprou e seguiria comprando em ritmo reduzido (0,75×). Pós-topo: ficaria na defensiva, com compras mínimas (0,25×) e muito dinheiro guardado para a próxima acumulação.',
     history: 'Mai a out/2021 (pós-topo), fev a nov/2024 (alta sem liquidez suficiente para confirmar), set/2025 a fev/2026 (pós-topo da máxima de US$ 126 mil) e o repique de ago a nov/2026.',
   },
   markup: {
     what: 'É a fase de alta sustentada. O dinheiro em circulação no mundo está crescendo, os compradores recentes estão no lucro e as quedas são compradas. É quando a posição acumulada antes rende.',
     enter: 'Exige três coisas ao mesmo tempo: preço acima do custo médio de quem comprou nos últimos 5 meses, preço acima da média de 200 dias com essa média subindo, e nota de liquidez global de 50 ou mais. Depois de um topo, há uma exigência extra: o preço precisa estar a menos de 10% da máxima histórica, ou o mercado precisa ter passado pelo menos 26 semanas em Acumulação. Isso evita chamar de alta um repique no meio de um mercado de baixa.',
-    exit: 'Volta para Transição se o preço passar duas semanas abaixo do custo dos compradores recentes com a liquidez caindo. Vai para Distribuição se o MVRV passar de 2,6.',
+    exit: 'Volta para Transição se o preço passar duas semanas abaixo do custo dos compradores recentes com a liquidez caindo. Vai para Distribuição se o MVRV passar do limite de topo (o menor entre 2,6 e 80% do MVRV do topo anterior).',
     posture: 'Manteria a posição. Compraria pouco (0,5×) e só em quedas até o custo dos compradores recentes. Deixaria pronto o plano de venda parcial para quando o MVRV passar de 2.',
     history: 'Jun a out/2019, mai a dez/2020, dez/2023 a fev/2024, fev a mar/2025 e mai a set/2025.',
   },
   distribuicao: {
     what: 'É a fase de topo. O preço está muito acima do custo médio dos investidores, quem comprou há anos vende com lucro grande para quem chega atrasado, e o risco de uma queda longa é alto.',
-    enter: 'MVRV de 2,6 ou mais (preço 2,6 vezes o custo médio de todas as moedas), ou preço muito caro em relação ao custo com a liquidez global perdendo força. Com MVRV acima de 3, a mudança é imediata.',
+    enter: 'MVRV acima do limite de topo: 2,6, ou 80% do MVRV do topo anterior se for menor, porque os topos vêm acontecendo com MVRV cada vez mais baixo. Também entra na janela de 480 a 620 dias depois do halving (onde caíram os últimos topos) com MVRV de pelo menos 1,8, ou com o preço muito caro e a liquidez perdendo força. Com MVRV acima de 3, a mudança é imediata.',
     exit: 'Vai para Transição (pós-topo) quando o preço perde a tendência. Volta para Markup se o MVRV cair abaixo de 2 com a liquidez ainda forte (topo não confirmado).',
     posture: 'Pararia de comprar e venderia em etapas, por exemplo 10–20% da posição a cada avanço do MVRV, para recompor o dinheiro guardado para a próxima acumulação.',
     history: 'Mai a set/2017, out/2017 a jan/2018, dez/2020 a mai/2021, out a nov/2021 e dez/2024.',
@@ -99,20 +100,20 @@ const PHASE_DETAIL_EN: Record<PhaseId, { what: string; enter: string; exit: stri
   transicao: {
     what: 'The mixed-signal phase between two clear phases. It can be the exit from a bottom (price recovers, but liquidity does not yet confirm the rally) or the start of a decline after a top (price loses its trend but is not cheap yet). The dashboard tells which one by name: "leaving accumulation" or "post-top".',
     enter: 'Anything that does not fit the other three phases. The most common case: price is in an uptrend, but the global liquidity score is below 50. Following the model’s principle, without liquidity there is no sustainable rally, so it does not confirm Markup.',
-    exit: 'Moves to Markup when liquidity rises above 50 with price rising. Moves to Accumulation when price returns close to the average cost. Moves to Distribution if MVRV rises above 2.6.',
+    exit: 'Moves to Markup when liquidity rises above 50 with price rising. Moves to Accumulation when price returns close to the average cost. Moves to Distribution if MVRV rises above the top threshold (the lower of 2.6 and 80% of the previous top’s MVRV).',
     posture: 'Leaving accumulation: it would keep what it bought and keep buying at a reduced pace (0.75×). Post-top: it would turn defensive, with minimal buying (0.25×) and plenty of cash saved for the next accumulation.',
     history: 'May to Oct 2021 (post-top), Feb to Nov 2024 (rally without enough liquidity to confirm), Sep 2025 to Feb 2026 (post-top after the $126k high) and the Aug to Nov 2026 bounce.',
   },
   markup: {
     what: 'The sustained uptrend phase. The money circulating in the world is growing, recent buyers are in profit and dips get bought. This is when the position accumulated earlier pays off.',
     enter: 'Requires three things at once: price above the average cost of those who bought in the last 5 months, price above the 200-day average with that average rising, and a global liquidity score of 50 or more. After a top there is an extra requirement: price must be within 10% of the all-time high, or the market must have spent at least 26 weeks in Accumulation. This avoids calling a bear-market bounce a rally.',
-    exit: 'Returns to Transition if price spends two weeks below the recent buyers’ cost with liquidity falling. Moves to Distribution if MVRV rises above 2.6.',
+    exit: 'Returns to Transition if price spends two weeks below the recent buyers’ cost with liquidity falling. Moves to Distribution if MVRV rises above the top threshold (the lower of 2.6 and 80% of the previous top’s MVRV).',
     posture: 'It would hold the position, buy little (0.5×) and only on dips down to the recent buyers’ cost, and keep a partial selling plan ready for when MVRV rises above 2.',
     history: 'Jun to Oct 2019, May to Dec 2020, Dec 2023 to Feb 2024, Feb to Mar 2025 and May to Sep 2025.',
   },
   distribuicao: {
     what: 'The top phase. Price is far above investors’ average cost, long-time holders sell at large profits to latecomers, and the risk of a long decline is high.',
-    enter: 'MVRV of 2.6 or more (price 2.6 times the average cost of all coins), or price very expensive relative to cost while global liquidity loses strength. With MVRV above 3, the change is immediate.',
+    enter: 'MVRV above the top threshold: 2.6, or 80% of the previous top’s MVRV if lower, because tops have been happening at ever lower MVRV. It also enters in the window 480 to 620 days after the halving (where recent tops fell) with MVRV of at least 1.8, or with a very expensive price while liquidity loses strength. With MVRV above 3, the change is immediate.',
     exit: 'Moves to Transition (post-top) when price loses its trend. Returns to Markup if MVRV falls below 2 while liquidity is still strong (top not confirmed).',
     posture: 'It would stop buying and sell in steps, for example 10–20% of the position for each step up in MVRV, to rebuild cash for the next accumulation.',
     history: 'May to Sep 2017, Oct 2017 to Jan 2018, Dec 2020 to May 2021, Oct to Nov 2021 and Dec 2024.',
@@ -174,6 +175,10 @@ export interface PhaseCheck {
 export type PhaseRules = typeof PHASE_RULES;
 export interface PhaseOptions {
   rules?: PhaseRules;
+  /** contexto de ciclo da semana (topo anterior e relógio do halving) */
+  cycle?: CycleCtx;
+  /** qual relógio usar: janelas fixas (modelo atual), só ciclos anteriores (teste honesto) ou nenhum */
+  clock?: 'fixed' | 'honest' | 'off';
   /** usar o custo médio de holders (LTH/STH); a validação fora da amostra desliga, pois esses dados não existiam antes de 2023 */
   useHolderCost?: boolean;
 }
@@ -191,13 +196,34 @@ export function rawPhase(row: WeeklyRow, s: ScoreResult, opts: PhaseOptions = {}
   const R = opts.rules ?? PHASE_RULES;
   const f = (v: number, d = 2) => (isEn() ? v.toFixed(d) : v.toFixed(d).replace('.', ','));
 
-  if (mvrv >= R.mvrvDistribution)
+  // limite de Distribuição: o menor entre o fixo e uma fração do MVRV no topo anterior (os topos vêm caindo)
+  const prevTop = opts.cycle?.prevTopMvrv ?? null;
+  const distLimit = prevTop != null ? Math.min(R.mvrvDistribution, R.mvrvTopFactor * prevTop) : R.mvrvDistribution;
+  if (mvrv >= distLimit)
+    return {
+      phase: 'distribuicao',
+      reasons: [
+        distLimit < R.mvrvDistribution
+          ? t(
+              `MVRV em ${f(mvrv)}, acima de ${f(distLimit)}: 80% do MVRV do topo anterior (${f(prevTop ?? 0)}). Os topos vêm acontecendo com MVRV cada vez menor`,
+              `MVRV at ${f(mvrv)}, above ${f(distLimit)}: 80% of the previous top’s MVRV (${f(prevTop ?? 0)}). Tops have been happening at ever lower MVRV`,
+            )
+          : t(
+              `MVRV em ${f(mvrv)}: o preço está ${f(mvrv)} vezes o custo médio de todas as moedas, acima do limite de ${f(R.mvrvDistribution, 1)} que marcou topos`,
+              `MVRV at ${f(mvrv)}: price is ${f(mvrv)} times the average cost of all coins, above the ${f(R.mvrvDistribution, 1)} threshold that marked tops`,
+            ),
+      ],
+    };
+  // relógio do halving: na janela em que os últimos topos aconteceram, com MVRV ainda alto
+  const clock = opts.clock ?? 'fixed';
+  const inWindow = clock === 'fixed' ? opts.cycle?.inFixedTopWindow : clock === 'honest' ? opts.cycle?.inHonestTopWindow : false;
+  if (inWindow && mvrv >= R.clockMinMvrv)
     return {
       phase: 'distribuicao',
       reasons: [
         t(
-          `MVRV em ${f(mvrv)}: o preço está ${f(mvrv)} vezes o custo médio de todas as moedas, acima do limite de ${f(R.mvrvDistribution, 1)} que marcou topos`,
-          `MVRV at ${f(mvrv)}: price is ${f(mvrv)} times the average cost of all coins, above the ${f(R.mvrvDistribution, 1)} threshold that marked tops`,
+          `${opts.cycle?.daysSinceHalving} dias depois do halving, na janela em que os últimos topos aconteceram, com MVRV ainda alto (${f(mvrv)})`,
+          `${opts.cycle?.daysSinceHalving} days after the halving, in the window where recent tops happened, with MVRV still high (${f(mvrv)})`,
         ),
       ],
     };

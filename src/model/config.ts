@@ -23,7 +23,7 @@ const BLOCKS_PT: BlockDef[] = [
   {
     id: 'liquidez',
     label: 'Liquidez global',
-    weight: 0.3,
+    weight: 0.2,
     description: 'GLI (balanços de Fed/BCE/BoJ + M2), condições financeiras (NFCI), crédito e liquidez fiscal (TGA e recompras do Tesouro).',
   },
   {
@@ -35,13 +35,13 @@ const BLOCKS_PT: BlockDef[] = [
   {
     id: 'valuation',
     label: 'Valuation on-chain',
-    weight: 0.25,
+    weight: 0.3,
     description: 'Preço contra o custo da rede: MVRV, custo dos holders de longo e curto prazo e corredor Power Law.',
   },
   {
     id: 'fluxos',
     label: 'Fluxos e demanda',
-    weight: 0.15,
+    weight: 0.2,
     description: 'ETFs spot, saldo de corretoras e posicionamento em derivativos (funding).',
   },
   {
@@ -169,6 +169,13 @@ export const PHASE_RULES = {
   /** MVRV abaixo do qual o modelo entra em Acumulação sem esperar confirmação */
   mvrvAccumulation: 1.3,
   mvrvAccumulationImmediate: 1.0,
+  /**
+   * O MVRV no topo vem caindo a cada ciclo (4,7 → 4,4 → 2,9 → 2,3). O limite de Distribuição passa a ser
+   * o menor entre mvrvDistribution e esta fração do MVRV no topo do ciclo anterior (já conhecido na data).
+   */
+  mvrvTopFactor: 0.8,
+  /** Relógio do halving: dentro da janela de topo, Distribuição exige ao menos este MVRV */
+  clockMinMvrv: 1.8,
   /** Filtro central: sem liquidez acima deste nível não existe Markup confirmado */
   liquidityGate: 50,
   /**

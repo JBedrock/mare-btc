@@ -287,8 +287,8 @@ export function MvrvChart({ m }: { m: ModelOutput }) {
       <p className="chart-note">
         <strong>{t('Como ler.', 'How to read.')}</strong>{' '}
         {t(
-          'O MVRV divide o preço atual pelo preço médio pago por todas as moedas. Abaixo de 1, quem tem BTC está, em média, no prejuízo: aconteceu perto dos fundos de 2015, 2018–19 e 2022. Acima de 2,6, o lucro médio é muito alto: região dos topos.',
-          'MVRV divides the current price by the average price paid for all coins. Below 1, holders are on average at a loss: this happened near the bottoms of 2015, 2018–19 and 2022. Above 2.6, the average profit is very high: the region of tops.',
+          'O MVRV divide o preço atual pelo preço médio pago por todas as moedas. Abaixo de 1, quem tem BTC está, em média, no prejuízo: aconteceu perto dos fundos de 2015, 2018–19 e 2022. Acima de 2,6, o lucro médio é muito alto: região dos topos de 2013, 2017 e 2021. O topo de 2025 aconteceu com MVRV de 2,3: cada topo vem num nível mais baixo.',
+          'MVRV divides the current price by the average price paid for all coins. Below 1, holders are on average at a loss: this happened near the bottoms of 2015, 2018–19 and 2022. Above 2.6, the average profit is very high: the region of the 2013, 2017 and 2021 tops. The 2025 top happened at an MVRV of 2.3: each top comes at a lower level.',
         )}
       </p>
     </section>

@@ -302,7 +302,7 @@ export function History({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
               </tr>
             </thead>
             <tbody>
-              {B.strategies.map((s) => (
+              {B.strategies.filter((s) => s.id !== 'guiado').map((s) => (
                 <tr key={s.id}>
                   <td className="strong">{s.label}</td>
                   <td className="num">{fmtNum(s.invested, 0)}</td>
@@ -319,7 +319,8 @@ export function History({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
           {t(
             `A compra fixa compra BTC com todo o aporte, toda semana. As regras do modelo miram a fatia de BTC definida pela fase (por exemplo, 55% em Acumulação com liquidez fraca e 35% em Distribuição) e andam um oitavo da distância até ela por semana, comprando ou vendendo. A fatia fixa mantém sempre ${fmtNum(B.avgBtcShare, 0)}% em BTC, a média do modelo, sem olhar o mercado. Valores em unidades de aporte (100 por semana).`,
             `Weekly buying puts the whole contribution into BTC every week. The model’s rules target the BTC share set by the phase (for example, 55% in Accumulation with weak liquidity and 35% in Distribution) and move one eighth of the way toward it each week, buying or selling. The fixed share always keeps ${fmtNum(B.avgBtcShare, 0)}% in BTC, the model’s average, ignoring the market. Values in contribution units (100 per week).`,
-          )}
+          )}{' '}
+          <a href="#estrategias">{t('Comparação completa, com o DCA guiado e a mistura metade e metade, na aba Estratégias.', 'Full comparison, with guided DCA and the half-and-half blend, in the Strategies tab.')}</a>
         </p>
       </section>
 

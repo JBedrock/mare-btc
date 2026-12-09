@@ -8,7 +8,7 @@ const dec = (v: number) => (isEn() ? String(v) : String(v).replace('.', ','));
 
 const glossary = (): [string, string][] => [
   [t('Preço realizado', 'Realized price'), t('Preço médio pelo qual cada moeda em circulação foi movimentada pela última vez. Funciona como o "custo médio" de todos os investidores juntos.', 'The average price at which each coin in circulation last moved. It works as the "average cost" of all investors combined.')],
-  ['MVRV', t('Preço atual dividido pelo preço realizado. Abaixo de 1: em média, quem tem BTC está no prejuízo (zona de fundos). Acima de 2,6: lucro médio muito alto (zona de topos).', 'Current price divided by the realized price. Below 1: on average, holders are at a loss (bottom zone). Above 2.6: very high average profit (top zone).')],
+  ['MVRV', t('Preço atual dividido pelo preço realizado. Abaixo de 1: em média, quem tem BTC está no prejuízo (zona de fundos). Acima de 2,6: lucro médio muito alto (zona de topos); mas o topo de 2025 aconteceu com MVRV de 2,3, e por isso o modelo também compara com o topo anterior.', 'Current price divided by the realized price. Below 1: on average, holders are at a loss (bottom zone). Above 2.6: very high average profit (top zone); but the 2025 top happened at an MVRV of 2.3, which is why the model also compares with the previous top.')],
   [t('LTH e custo LTH', 'LTH and LTH cost'), t('Long-term holders: carteiras que seguram BTC há mais de cerca de 5 meses. O custo LTH é o preço médio que elas pagaram. Esses investidores raramente vendem abaixo do próprio custo.', 'Long-term holders: wallets holding BTC for more than about 5 months. LTH cost is the average price they paid. These investors rarely sell below their own cost.')],
   [t('STH e custo STH', 'STH and STH cost'), t('Short-term holders: quem comprou nos últimos 5 meses. Quando o preço fica acima do custo STH, os compradores recentes estão no lucro, o que costuma acontecer em fases de alta.', 'Short-term holders: those who bought in the last 5 months. When price is above STH cost, recent buyers are in profit, which usually happens in rallies.')],
   [t('Liquidez global (GLI)', 'Global liquidity (GLI)'), t('Estimativa do dinheiro disponível no sistema financeiro mundial: balanços dos bancos centrais dos EUA (Fed), da Europa (BCE) e do Japão (BoJ), mais o dinheiro na economia americana (M2), descontando o que o Tesouro dos EUA deixa parado no Fed.', 'An estimate of the money available in the world financial system: the balance sheets of the central banks of the US (Fed), Europe (ECB) and Japan (BoJ), plus the money in the US economy (M2), minus what the US Treasury keeps idle at the Fed.')],
@@ -103,7 +103,10 @@ export function HowToRead() {
         <ol className="small">
           <li>
             {t('Distribuição', 'Distribution')}: MVRV ≥ {dec(PHASE_RULES.mvrvDistribution)}
-            {t(', ou preço muito esticado com liquidez perdendo força.', ', or a very stretched price with liquidity losing strength.')}
+            {t(
+              ', ou acima de 80% do MVRV do topo anterior, se for menor (os topos vêm caindo: 4,7, 4,4, 2,9 e 2,3); ou de 480 a 620 dias depois do halving com MVRV de pelo menos 1,8; ou preço muito esticado com liquidez perdendo força.',
+              ', or above 80% of the previous top’s MVRV, if lower (tops keep falling: 4.7, 4.4, 2.9 and 2.3); or 480 to 620 days after the halving with MVRV of at least 1.8; or a very stretched price with liquidity losing strength.',
+            )}
           </li>
           <li>
             {t('Acumulação', 'Accumulation')}: MVRV &lt; {dec(PHASE_RULES.mvrvAccumulation)}

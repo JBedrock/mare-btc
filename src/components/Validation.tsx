@@ -39,6 +39,7 @@ function PhaseStrip({ segs, from, to }: { segs: { phase: PhaseId; start: string;
 
 export function Validation({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
   const v = useMemo(() => runValidation(snap, m), [snap, m]);
+  const pal = usePalette();
   const O = v.oos;
   const R = v.ref;
   const band = (b: typeof O, id: string) => b.byBand.find((x) => x.id === id)!;
@@ -253,7 +254,22 @@ export function Validation({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
             <span key={y}>{y}</span>
           ))}
         </div>
+        <ul className="legend-inline">
+          {(Object.keys(PHASES) as PhaseId[]).map((k) => (
+            <li key={k} style={{ display: 'inline-flex', alignItems: 'center' }}>
+              <i style={{ background: phaseColor(pal, k) }} />
+              {PHASES[k].label}
+            </li>
+          ))}
+        </ul>
       </div>
+      <p className="chart-note">
+        <strong>{t('Como ler.', 'How to read.')}</strong>{' '}
+        {t(
+          'Cada faixa é uma linha do tempo de 2021 até hoje, pintada semana a semana com a fase que o modelo marcou. A faixa de cima é a versão calibrada só com dados até 2020, que nunca viu esses anos; a de baixo é o modelo atual, que foi ajustado olhando para eles. Se as duas são parecidas, o modelo atual não depende de ter visto o período para acertar. Repare nos dois blocos laranja (Acumulação): os dois modelos marcaram os fundos de 2022–23 e de 2026.',
+          'Each strip is a timeline from 2021 to today, coloured week by week with the phase the model marked. The top strip is the version calibrated only with data through 2020, which never saw these years; the bottom one is the current model, which was tuned looking at them. If the two look alike, the current model does not depend on having seen the period to get it right. Note the two orange blocks (Accumulation): both models marked the 2022–23 and 2026 bottoms.',
+        )}
+      </p>
       <p className="small">
         {t('Hoje, o modelo calibrado só até 2020 também está em ', 'Today, the model calibrated only through 2020 is also in ')}
         <strong>{PHASES[v.today.phase].label}</strong>
@@ -274,7 +290,7 @@ export function Validation({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
             </tr>
           </thead>
           <tbody>
-            {O.strategies.map((s) => (
+            {O.strategies.filter((s) => s.id !== 'guiado').map((s) => (
               <tr key={s.id}>
                 <td className="strong">{s.label}</td>
                 <td className="num">{fmtNum(s.multiple, 2)}×</td>
@@ -338,8 +354,8 @@ export function Validation({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
       </div>
       <p className="chart-note">
         {t(
-          'Até 2020, "preço versus custo" e "fluxos" foram os grupos que mais ajudaram a antecipar o retorno. O grupo "ciclo" ficou com peso zero. A maior diferença está na liquidez global, que pesa 30% hoje e recebeu 17% na calibração, mas teve correlação positiva e continua no modelo. Os resultados do modelo calibrado e do atual em 2021–2026 ficaram parecidos, sinal de que o modelo atual não foi ajustado demais ao passado.',
-          'Through 2020, "price versus cost" and "flows" were the groups that best anticipated returns. The "cycle" group got zero weight. The biggest difference is global liquidity, which weighs 30% today and got 17% in calibration, but it had a positive correlation and stays in the model. The calibrated and current models gave similar results in 2021–2026, a sign that the current model is not overfitted to the past.',
+          'Até 2020, "preço versus custo" e "fluxos" foram os grupos que mais ajudaram a antecipar o retorno. O grupo "ciclo" ficou com peso zero. Por isso o modelo atual dá 30% a preço versus custo, 20% a fluxos e 20% à liquidez global, que continua no modelo porque teve correlação positiva e funciona como filtro para a fase de alta.',
+          'Through 2020, "price versus cost" and "flows" were the groups that best anticipated returns. The "cycle" group got zero weight. That is why the current model gives 30% to price versus cost, 20% to flows and 20% to global liquidity, which stays in the model because it had a positive correlation and acts as the filter for the rally phase.',
         )}
       </p>
 

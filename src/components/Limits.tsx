@@ -134,7 +134,13 @@ export function Limits({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
             <h3>{t('No método', 'In the method')}</h3>
             <ul className="bullets small">
               <Item title={t('Limites e pesos são escolhas.', 'Thresholds and weights are choices.')}>
-                {t('"MVRV 2,6 marca topo" ou "liquidez pesa 30%" foram escolhidos olhando o passado. Outros valores razoáveis dariam notas um pouco diferentes.', '"MVRV 2.6 marks a top" or "liquidity weighs 30%" were chosen by looking at the past. Other reasonable values would give slightly different scores.')}
+                {t('"MVRV 2,6 marca topo" ou "liquidez pesa 20%" foram escolhidos olhando o passado. Outros valores razoáveis dariam notas um pouco diferentes.', '"MVRV 2.6 marks a top" or "liquidity weighs 20%" were chosen by looking at the past. Other reasonable values would give slightly different scores.')}
+              </Item>
+              <Item title={t('Limites de topo tirados dos ciclos passados.', 'Top thresholds taken from past cycles.')}>
+                {t(
+                  'A janela de 480 a 620 dias depois do halving e o limite de 80% do MVRV do topo anterior foram escolhidos olhando os topos de 2017, 2021 e 2025. Só o próximo ciclo vai confirmar se funcionam.',
+                  'The 480–620 day window after the halving and the 80% of the previous top’s MVRV threshold were chosen by looking at the 2017, 2021 and 2025 tops. Only the next cycle will confirm whether they work.',
+                )}
               </Item>
               <Item title={t('O atraso de 91 dias é uma média.', 'The 91-day lag is an average.')}>
                 {t('Nos dados do app, a relação mais forte apareceu com 63 a 70 dias, e mesmo assim é moderada.', 'In the app’s data, the strongest relationship appeared at 63 to 70 days, and even then it is moderate.')}

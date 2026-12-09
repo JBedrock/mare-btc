@@ -159,8 +159,8 @@ export function posture(p: PhasePoint, s: ScoreResult, r: WeeklyRow): Posture {
         dcaMultiplier: 0,
         cashReserve: [50, 80],
         profitTaking: t(
-          'O modelo venderia uma parte em etapas (por exemplo, 10–20% da posição a cada alta de 0,25 no MVRV acima de 2,6).',
-          'The model would sell part of the position in steps (for example, 10–20% for every 0.25 rise in MVRV above 2.6).',
+          'O modelo venderia uma parte em etapas (por exemplo, 10–20% da posição a cada alta de 0,25 no MVRV acima do limite de topo).',
+          'The model would sell part of the position in steps (for example, 10–20% for every 0.25 rise in MVRV above the top threshold).',
         ),
         leverage: 'nenhuma',
         bullets: [
@@ -174,7 +174,7 @@ export function posture(p: PhasePoint, s: ScoreResult, r: WeeklyRow): Posture {
 const status = (dist: number, near = 0.1): RuleStatus => (dist <= 0 ? 'ativada' : dist <= near ? 'proxima' : 'distante');
 
 /** Regras que invalidam a leitura da fase atual, com status calculado */
-export function invalidationRules(p: PhasePoint, s: ScoreResult, r: WeeklyRow, L: KeyLevels): InvalidationRule[] {
+export function invalidationRules(p: PhasePoint, s: ScoreResult, r: WeeklyRow, L: KeyLevels, distLimit = 2.6): InvalidationRule[] {
   const rules: InvalidationRule[] = [];
   const pctTxt = (x: number) => `${fmtNum(x * 100, 1)}%`;
   const liq = s.blocks.liquidez ?? 50;
@@ -257,13 +257,13 @@ export function invalidationRules(p: PhasePoint, s: ScoreResult, r: WeeklyRow, L
       kind: 'valuation',
       text:
         p.phase === 'markup'
-          ? t('MVRV acima de 2,6 (entrada em Distribuição)', 'MVRV above 2.6 (entering Distribution)')
+          ? t(`MVRV acima de ${fmtNum(distLimit, 2)} (entrada em Distribuição)`, `MVRV above ${fmtNum(distLimit, 2)} (entering Distribution)`)
           : t('MVRV de volta abaixo de 2 com liquidez acima de 55 (topo não confirmado)', 'MVRV back below 2 with liquidity above 55 (top not confirmed)'),
       status:
         p.phase === 'markup'
-          ? mvrv >= 2.6
+          ? mvrv >= distLimit
             ? 'ativada'
-            : mvrv >= 2.3
+            : mvrv >= distLimit - 0.3
               ? 'proxima'
               : 'distante'
           : mvrv < 2 && (s.blocks.liquidez ?? 0) > 55
