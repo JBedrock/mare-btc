@@ -240,7 +240,7 @@ export default function App() {
           {snap && <> {t(`Coleta de ${collected}; atualização todo domingo à noite.`, `Collected ${collected}; updated every Sunday night.`)}</>}
         </p>
         <p>
-          <a href="#sobre">{t('Sobre o Maré BTC', 'About Tide BTC')}</a> ·{' '}
+          {t('Feito por', 'Made by')} <strong>@Rocha1839</strong> · <a href="#sobre">{t('Sobre o Maré BTC', 'About Tide BTC')}</a> ·{' '}
           <a href="#sobre" onClick={() => setTimeout(() => document.getElementById('apoie')?.scrollIntoView(), 50)}>
             {t('Me pague um café', 'Buy me a coffee')}
           </a>

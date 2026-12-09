@@ -13,6 +13,9 @@ export function About() {
             'A weekly reading of the Bitcoin cycle, built from global liquidity, network data and the price chart.',
           )}
         </p>
+        <p className="small muted">
+          {t('Feito por', 'Made by')} <strong>@Rocha1839</strong>
+        </p>
 
         <h3>{t('Por que "Maré"', 'Why "Tide"')}</h3>
         <p>
