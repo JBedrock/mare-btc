@@ -1,6 +1,6 @@
 /**
  * Gestão de risco: o que o modelo faria em cada fase, e regras de invalidação.
- * Os textos são escritos em primeira pessoa: descrevem o plano pessoal do autor, não uma recomendação ao leitor.
+ * A postura segue só a liquidez (mesma regra em todas as fases), como sustentaram os testes de 2015 a 2026.
  *
  * A postura é expressa em relação ao plano do próprio investidor:
  *  - ritmo de compra = múltiplo do aporte periódico planejado (1× = ritmo normal)
@@ -63,112 +63,56 @@ export function keyLevels(r: WeeklyRow): KeyLevels {
   };
 }
 
-export function posture(p: PhasePoint, s: ScoreResult, r: WeeklyRow): Posture {
+export function posture(_p: PhasePoint, s: ScoreResult, _r: WeeklyRow): Posture {
+  // Uma regra só, em todas as fases: o tamanho das compras e a parcela guardada seguem a nota de liquidez.
+  // É a forma de uso que os testes de 2015 a 2026 sustentaram (dosar a exposição, não comprar e vender por fase).
   const liq = s.blocks.liquidez ?? 50;
-  const mvrv = r.mvrv ?? 1.5;
-  switch (p.phase) {
-    case 'acumulacao': {
-      if (liq < 40) {
-        return {
-          title: t('Compra gradual, com dinheiro guardado', 'Gradual buying, with cash aside'),
-          dcaMultiplier: 1,
-          cashReserve: [40, 50],
-          profitTaking: null,
-          leverage: 'nenhuma',
-          bullets: [
-            t('O modelo compraria em parcelas, no ritmo normal do plano (1×), sem tentar acertar o fundo.', 'The model would buy in installments, at the plan’s normal pace (1×), without trying to time the bottom.'),
-            t(
-              'O modelo deixaria 40–50% do dinheiro destinado ao BTC guardado: com liquidez fraca, a queda pode se alongar.',
-              'The model would keep 40–50% of the money set aside for BTC in cash: with weak liquidity, the decline can drag on.',
-            ),
-            t(
-              'Compras extras só aconteceriam se o preço tocasse os pisos da rede (custo dos holders de longo prazo, preço realizado).',
-              'Extra purchases would only happen if price touched the network floors (long-term holder cost basis, realized price).',
-            ),
-          ],
-        };
-      }
-      if (liq < 55)
-        return {
-          title: t('Compra um pouco mais rápida', 'Slightly faster buying'),
-          dcaMultiplier: 1.25,
-          cashReserve: [30, 40],
-          profitTaking: null,
-          leverage: 'nenhuma',
-          bullets: [
-            t('O modelo aumentaria um pouco o valor das parcelas (cerca de 1,25× o plano).', 'The model would slightly increase installments (about 1.25× the plan).'),
-            t('O modelo manteria 30–40% guardado até a liquidez confirmar que está crescendo.', 'The model would keep 30–40% in cash until liquidity confirms it is growing.'),
-          ],
-        };
-      return {
-        title: t('Compra mais forte', 'Stronger buying'),
-        dcaMultiplier: 1.5,
-        cashReserve: [15, 25],
-        profitTaking: null,
-        leverage: 'nenhuma',
-        bullets: [
-          t('Preço baixo e liquidez crescendo: foi a combinação mais favorável no passado.', 'Low price and growing liquidity: historically the most favorable combination.'),
-          t('O modelo aceleraria as parcelas (até 1,5× o plano) e manteria 15–25% guardado para imprevistos.', 'The model would speed up installments (up to 1.5× the plan) and keep 15–25% in cash for the unexpected.'),
-        ],
-      };
-    }
-    case 'transicao': {
-      const postTop = p.previous === 'markup' || p.previous === 'distribuicao';
-      if (postTop)
-        return {
-          title: t('Postura defensiva', 'Defensive stance'),
-          dcaMultiplier: 0.25,
-          cashReserve: [50, 70],
-          profitTaking: t('O modelo terminaria as vendas parciais planejadas, aproveitando as altas.', 'The model would finish the planned partial sales, using rallies.'),
-          leverage: 'nenhuma',
-          bullets: [
-            t('O modelo compraria o mínimo: a alta acabou e o preço ainda não está barato.', 'The model would buy the minimum: the rally is over and price is not cheap yet.'),
-            t('O modelo guardaria bastante dinheiro para a próxima fase de acumulação.', 'The model would keep plenty of cash for the next accumulation phase.'),
-          ],
-        };
-      return {
-        title: t('Manter a posição e comprar menos', 'Hold the position, buy less'),
-        dcaMultiplier: 0.75,
-        cashReserve: [30, 45],
-        profitTaking: null,
-        leverage: 'nenhuma',
-        bullets: [
-          t('O modelo manteria o que já comprou e reduziria o valor das parcelas.', 'The model would keep what it has bought and reduce installments.'),
-          t('Só voltaria a acelerar quando a nota de liquidez passasse de 50.', 'It would only speed up again once the liquidity score rose above 50.'),
-        ],
-      };
-    }
-    case 'markup':
-      return {
-        title: t('Manter e comprar só nas quedas', 'Hold, buy only on dips'),
-        dcaMultiplier: 0.5,
-        cashReserve: [20, 35],
-        profitTaking: mvrv > 2 ? t('MVRV acima de 2: o modelo deixaria pronto um plano de vendas parciais.', 'MVRV above 2: the model would have a partial selling plan ready.') : null,
-        leverage: 'nenhuma',
-        bullets: [
-          t(
-            'O modelo manteria a posição e só compraria quando o preço caísse até o custo médio dos compradores recentes.',
-            'The model would hold the position and only buy when price dropped to the recent buyers’ average cost.',
-          ),
-          t('Os níveis de venda parcial seriam definidos antes (por exemplo, por faixas de MVRV).', 'Partial selling levels would be set in advance (for example, by MVRV bands).'),
-        ],
-      };
-    case 'distribuicao':
-      return {
-        title: t('Venda em etapas, sem compras', 'Selling in steps, no buying'),
-        dcaMultiplier: 0,
-        cashReserve: [50, 80],
-        profitTaking: t(
-          'O modelo venderia uma parte em etapas (por exemplo, 10–20% da posição a cada alta de 0,25 no MVRV acima do limite de topo).',
-          'The model would sell part of the position in steps (for example, 10–20% for every 0.25 rise in MVRV above the top threshold).',
-        ),
-        leverage: 'nenhuma',
-        bullets: [
-          t('O modelo pararia de comprar: o preço está na faixa que marcou topos anteriores.', 'The model would stop buying: price is in the range that marked previous tops.'),
-          t('O modelo refaria o caixa para a próxima fase de acumulação.', 'The model would rebuild cash for the next accumulation phase.'),
-        ],
-      };
-  }
+  const rule = t(
+    'A regra é a mesma em todas as fases: o tamanho das compras e a parcela guardada seguem a liquidez. A fase descreve o mercado, mas não muda a postura.',
+    'The rule is the same in every phase: the size of purchases and the share kept in cash follow liquidity. The phase describes the market but does not change the stance.',
+  );
+  const noExit = t(
+    'O modelo nunca vende tudo nem compra tudo de uma vez: se a parcela em BTC ficar acima da faixa, ele reduz aos poucos.',
+    'The model never sells everything or buys everything at once: if the BTC share rises above the range, it trims gradually.',
+  );
+  if (liq < 40)
+    return {
+      title: t('Liquidez contra: posição menor', 'Liquidity against: smaller position'),
+      dcaMultiplier: 0.5,
+      cashReserve: [40, 50],
+      profitTaking: null,
+      leverage: 'nenhuma',
+      bullets: [
+        t(`A nota de liquidez está em ${fmtNum(liq, 0)}, abaixo de 40. O modelo compraria metade do valor normal de cada parcela (0,5×) e manteria 40–50% do dinheiro destinado ao BTC guardado.`, `The liquidity score is ${fmtNum(liq, 0)}, below 40. The model would buy half the normal installment (0.5×) and keep 40–50% of the money set aside for BTC in cash.`),
+        rule,
+        noExit,
+      ],
+    };
+  if (liq < 60)
+    return {
+      title: t('Liquidez neutra: ritmo normal', 'Neutral liquidity: normal pace'),
+      dcaMultiplier: 1,
+      cashReserve: [25, 35],
+      profitTaking: null,
+      leverage: 'nenhuma',
+      bullets: [
+        t(`A nota de liquidez está em ${fmtNum(liq, 0)}, entre 40 e 60. O modelo compraria o valor normal de cada parcela (1×) e manteria 25–35% guardado.`, `The liquidity score is ${fmtNum(liq, 0)}, between 40 and 60. The model would buy the normal installment (1×) and keep 25–35% in cash.`),
+        rule,
+        noExit,
+      ],
+    };
+  return {
+    title: t('Liquidez a favor: posição maior', 'Liquidity in favor: larger position'),
+    dcaMultiplier: 1.5,
+    cashReserve: [10, 20],
+    profitTaking: null,
+    leverage: 'nenhuma',
+    bullets: [
+      t(`A nota de liquidez está em ${fmtNum(liq, 0)}, acima de 60. O modelo compraria 1,5× o valor normal de cada parcela e manteria só 10–20% guardado.`, `The liquidity score is ${fmtNum(liq, 0)}, above 60. The model would buy 1.5× the normal installment and keep only 10–20% in cash.`),
+      rule,
+      noExit,
+    ],
+  };
 }
 
 const status = (dist: number, near = 0.1): RuleStatus => (dist <= 0 ? 'ativada' : dist <= near ? 'proxima' : 'distante');

@@ -216,7 +216,7 @@ export function Limits({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
             {t('O modelo atualiza no domingo à noite. Os sinais são semanais; o preço do dia a dia não muda a leitura.', 'The model updates on Sunday night. Its signals are weekly; day-to-day price does not change the reading.')}
           </Item>
           <Item title={t('O modelo ajusta o ritmo, não faz tudo ou nada.', 'The model adjusts the pace; it never goes all in or all out.')}>
-            {t('Passar de 1× para 1,25× ou 0,75× é muito diferente de vender tudo ou colocar tudo de uma vez.', 'Going from 1× to 1.25× or 0.75× is very different from selling everything or going all in at once.')}
+            {t('Passar de 1× para 1,5× ou 0,5× é muito diferente de vender tudo ou colocar tudo de uma vez.', 'Going from 1× to 1.5× or 0.5× is very different from selling everything or going all in at once.')}
           </Item>
           <Item title={t('As regras de invalidação vêm antes.', 'Invalidation rules come first.')}>
             {t('O que o modelo faria se a leitura estiver errada já está definido antes, por escrito.', 'What the model would do if the reading is wrong is set in advance, in writing.')}
