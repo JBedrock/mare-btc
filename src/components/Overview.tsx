@@ -309,8 +309,8 @@ export function Overview({ m }: { m: ModelOutput }) {
             <li>
               <strong>{t('Liquidez contra (nota abaixo de 40): 0,5× e 40–50% guardado.', 'Liquidity against (score below 40): 0.5× and 40–50% in cash.')}</strong>{' '}
               {t(
-                'Foi nesses períodos que ter menos Bitcoin mais ajudou: em 2022, quem seguiu a liquidez ficou com menos de um quarto em BTC e caiu bem menos. O modelo não para de comprar porque o sinal falha muitas vezes; em 2024, o preço subiu justamente com a liquidez fraca.',
-                'These were the periods when holding less Bitcoin helped most: in 2022, following liquidity meant holding less than a quarter in BTC and falling much less. The model does not stop buying because the signal often fails; in 2024, price rose precisely with weak liquidity.',
+                'Foi nesses períodos que ter menos Bitcoin mais ajudou: no teste, o investidor que seguiu a liquidez ficou em 2022 com menos de um quarto do dinheiro em BTC e caiu bem menos. O modelo não para de comprar porque o sinal falha muitas vezes; em 2024, o preço subiu justamente com a liquidez fraca.',
+                'These were the periods when holding less Bitcoin helped most: in the test, the investor who followed liquidity held less than a quarter of the money in BTC in 2022 and fell much less. The model does not stop buying because the signal often fails; in 2024, price rose precisely with weak liquidity.',
               )}
             </li>
             <li>
