@@ -66,8 +66,8 @@ export function Strategies({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
       id: 'guiado',
       label: t('DCA guiado pelo modelo', 'Model-guided DCA'),
       what: t(
-        'Nunca vende. O modelo só muda o tamanho da compra semanal pela liquidez (de 0,5× a 1,5×); o que não é comprado espera em caixa.',
-        'Never sells. The model only changes the size of the weekly purchase by liquidity (0.5× to 1.5×); what is not bought waits in cash.',
+        'Nunca vende. O modelo só muda o tamanho da compra semanal pela nota geral (de 0,5× a 1,5×); o que não é comprado espera em caixa.',
+        'Never sells. The model only changes the size of the weekly purchase by the overall score (0.5× to 1.5×); what is not bought waits in cash.',
       ),
       is: guiado,
       oos: oGuiado,
@@ -83,8 +83,8 @@ export function Strategies({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
       id: 'modelo',
       label: t('Regras do modelo (com caixa)', 'Model rules (with cash)'),
       what: t(
-        `Mira uma fatia de BTC definida pela liquidez e compra ou vende aos poucos para chegar nela; em média ficou com ${share}% em BTC.`,
-        `Targets a BTC share set by liquidity and buys or sells gradually to reach it; on average it held ${share}% in BTC.`,
+        `Mira uma fatia de BTC definida pela nota geral e compra ou vende aos poucos para chegar nela; em média ficou com ${share}% em BTC.`,
+        `Targets a BTC share set by the overall score and buys or sells gradually to reach it; on average it held ${share}% in BTC.`,
       ),
       is: modelo,
       oos: oModelo,
@@ -278,8 +278,8 @@ export function Strategies({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
           <li>
             <strong>{t('Comparado com o mesmo risco, o modelo agrega valor.', 'Compared at the same risk, the model adds value.')}</strong>{' '}
             {t(
-              `As regras do modelo ficaram, em média, com ${share}% em BTC. Uma carteira fixa com essa mesma fatia multiplicou o dinheiro por ${x(fixa.multiple)}, contra ${x(modelo.multiple)} do modelo. Ou seja, ajustar a fatia pela liquidez agrega valor; só não compensa ter menos BTC num mercado que sobe muito.`,
-              `The model’s rules held, on average, ${share}% in BTC. A fixed portfolio with that same share multiplied money by ${x(fixa.multiple)}, versus ${x(modelo.multiple)} for the model. In other words, adjusting the share by liquidity adds value; it just does not make up for holding less BTC in a market that rises a lot.`,
+              `As regras do modelo ficaram, em média, com ${share}% em BTC. Uma carteira fixa com essa mesma fatia multiplicou o dinheiro por ${x(fixa.multiple)}, contra ${x(modelo.multiple)} do modelo. Ou seja, ajustar a fatia pela nota agrega valor; só não compensa ter menos BTC num mercado que sobe muito.`,
+              `The model’s rules held, on average, ${share}% in BTC. A fixed portfolio with that same share multiplied money by ${x(fixa.multiple)}, versus ${x(modelo.multiple)} for the model. In other words, adjusting the share by the score adds value; it just does not make up for holding less BTC in a market that rises a lot.`,
             )}
           </li>
           <li>
@@ -292,8 +292,8 @@ export function Strategies({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
           <li>
             <strong>{t('O DCA guiado ficou perto do DCA comum.', 'Guided DCA stayed close to plain DCA.')}</strong>{' '}
             {t(
-              `Sem nunca vender, comprando mais com a liquidez a favor e menos com ela contra, o DCA guiado pagou em média ${fmtUsd(guiado.avgCost)} por BTC, contra ${fmtUsd(dca.avgCost)} do DCA comum, e rendeu ${x(guiado.multiple)} contra ${x(dca.multiple)} de ${startY} a ${endY}. De 2021 a ${endY}, rendeu ${x(oGuiado.multiple, 2)} contra ${x(oDca.multiple, 2)} do DCA${oCostGain != null ? `, pagando em média ${fmtUsd(oGuiado.avgCost)} por BTC contra ${fmtUsd(oDca.avgCost)}` : ''}. Mudar só o tamanho das compras, sem nunca vender, pouco altera o resultado.`,
-              `Without ever selling, buying more with liquidity in favor and less with it against, guided DCA paid on average ${fmtUsd(guiado.avgCost)} per BTC, versus ${fmtUsd(dca.avgCost)} for plain DCA, and returned ${x(guiado.multiple)} versus ${x(dca.multiple)} from ${startY} to ${endY}. From 2021 to ${endY}, it returned ${x(oGuiado.multiple, 2)} versus ${x(oDca.multiple, 2)} for DCA${oCostGain != null ? `, paying on average ${fmtUsd(oGuiado.avgCost)} per BTC versus ${fmtUsd(oDca.avgCost)}` : ''}. Changing only the size of purchases, without ever selling, barely changes the result.`,
+              `Sem nunca vender, comprando mais com nota alta e menos com nota baixa, o DCA guiado pagou em média ${fmtUsd(guiado.avgCost)} por BTC, contra ${fmtUsd(dca.avgCost)} do DCA comum, e rendeu ${x(guiado.multiple)} contra ${x(dca.multiple)} de ${startY} a ${endY}. De 2021 a ${endY}, rendeu ${x(oGuiado.multiple, 2)} contra ${x(oDca.multiple, 2)} do DCA${oCostGain != null ? `, pagando em média ${fmtUsd(oGuiado.avgCost)} por BTC contra ${fmtUsd(oDca.avgCost)}` : ''}. Mudar só o tamanho das compras, sem nunca vender, pouco altera o resultado.`,
+              `Without ever selling, buying more with a high score and less with a low one, guided DCA paid on average ${fmtUsd(guiado.avgCost)} per BTC, versus ${fmtUsd(dca.avgCost)} for plain DCA, and returned ${x(guiado.multiple)} versus ${x(dca.multiple)} from ${startY} to ${endY}. From 2021 to ${endY}, it returned ${x(oGuiado.multiple, 2)} versus ${x(oDca.multiple, 2)} for DCA${oCostGain != null ? `, paying on average ${fmtUsd(oGuiado.avgCost)} per BTC versus ${fmtUsd(oDca.avgCost)}` : ''}. Changing only the size of purchases, without ever selling, barely changes the result.`,
             )}
           </li>
         </ol>
@@ -324,8 +324,8 @@ export function Strategies({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
             <h3>{t('DCA guiado', 'Guided DCA')}</h3>
             <p>
               {t(
-                'Mantém o hábito de comprar sem nunca vender, mas compra mais quando a liquidez está a favor e menos quando está contra. Nas simulações, ficou perto do DCA comum: como nunca vende, a pior queda também fica parecida.',
-                'Keeps the habit of buying without ever selling, but buys more when liquidity is in favor and less when it is against. In the simulations, it stayed close to plain DCA: since it never sells, the worst drop is also similar.',
+                'Mantém o hábito de comprar sem nunca vender, mas compra mais quando a nota está alta e menos quando está baixa. Nas simulações, ficou perto do DCA comum: como nunca vende, a pior queda também fica parecida.',
+                'Keeps the habit of buying without ever selling, but buys more when the score is high and less when it is low. In the simulations, it stayed close to plain DCA: since it never sells, the worst drop is also similar.',
               )}
             </p>
           </div>
@@ -351,8 +351,8 @@ export function Strategies({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
             <h3>{t('Regras do modelo', 'Model rules')}</h3>
             <p>
               {t(
-                'Para quem quer quedas menores e aceita render menos nos anos de euforia. Ajusta a fatia em BTC pela liquidez, comprando ou vendendo aos poucos, e guarda caixa. Reduziu a pior queda e protegeu quem começou perto de um topo.',
-                'For someone who wants smaller drops and accepts lower returns in euphoric years. It adjusts the BTC share by liquidity, buying or selling gradually, and holds cash. It reduced the worst drop and protected those who started near a top.',
+                'Para quem quer quedas menores e aceita render menos nos anos de euforia. Ajusta a fatia em BTC pela nota geral, comprando ou vendendo aos poucos, e guarda caixa. Reduziu a pior queda e protegeu quem começou perto de um topo.',
+                'For someone who wants smaller drops and accepts lower returns in euphoric years. It adjusts the BTC share by the overall score, buying or selling gradually, and holds cash. It reduced the worst drop and protected those who started near a top.',
               )}
             </p>
           </div>
@@ -361,8 +361,8 @@ export function Strategies({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
         <ul className="bullets measure">
           <li>
             {t(
-              'Outros limites de liquidez no lugar de 40 e 60, testados só com dados novos, para não ajustar a regra ao passado.',
-              'Other liquidity thresholds instead of 40 and 60, tested only on new data, so the rule is not fitted to the past.',
+              'Outros limites de nota no lugar de 40 e 60, testados só com dados novos, para não ajustar a regra ao passado.',
+              'Other score thresholds instead of 40 and 60, tested only on new data, so the rule is not fitted to the past.',
             )}
           </li>
           <li>{t('Outras proporções na mistura, como 70% DCA e 30% regras do modelo.', 'Other blend ratios, such as 70% DCA and 30% model rules.')}</li>

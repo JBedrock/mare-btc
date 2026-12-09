@@ -335,28 +335,22 @@ export function Overview({ m }: { m: ModelOutput }) {
           <h3>{t('Por que essas posturas', 'Why these stances')}</h3>
           <p>
             {t(
-              'Nos testes com dados de 2015 a 2026, liquidez crescendo veio, em média, antes de retornos melhores, e liquidez encolhendo, antes de retornos piores. Mas o sinal é fraco e erra com frequência. Por isso o modelo muda o tamanho da aposta conforme a liquidez, sem nunca apostar tudo nela.',
-              'In tests with data from 2015 to 2026, growing liquidity came, on average, before better returns, and shrinking liquidity before worse returns. But the signal is weak and often wrong. That is why the model changes the size of the bet with liquidity, without ever betting everything on it.',
+              'O modelo é de longo prazo, e a nota geral é o que melhor funcionou nesse prazo: testada em dados que o modelo nunca tinha visto, nota alta veio antes de retornos melhores nos 12 meses seguintes. Ela junta duas forças com prazos diferentes. O preço contra o custo dos investidores pesa mais e funcionou em 12 meses; a liquidez pesa menos e ajuda mais nos meses próximos. Por isso o modelo muda o tamanho das compras pela nota, sem nunca apostar tudo nela.',
+              'The model is long term, and the overall score is what worked best over that horizon: tested on data the model had never seen, a high score came before better returns over the next 12 months. It combines two forces with different horizons. Price versus investors’ cost weighs more and worked over 12 months; liquidity weighs less and helps more over the coming months. That is why the model sizes purchases by the score, without ever betting everything on it.',
             )}
           </p>
           <ul className="bullets">
             <li>
-              <strong>{t('Liquidez contra (nota abaixo de 40): 0,5× e 40–50% guardado.', 'Liquidity against (score below 40): 0.5× and 40–50% in cash.')}</strong>{' '}
-              {t(
-                'Foi nesses períodos que ter menos Bitcoin mais ajudou: no teste, o investidor que seguiu a liquidez ficou em 2022 com menos de um quarto do dinheiro em BTC e caiu bem menos. O modelo não para de comprar porque o sinal falha muitas vezes; em 2024, o preço subiu justamente com a liquidez fraca.',
-                'These were the periods when holding less Bitcoin helped most: in the test, the investor who followed liquidity held less than a quarter of the money in BTC in 2022 and fell much less. The model does not stop buying because the signal often fails; in 2024, price rose precisely with weak liquidity.',
-              )}
+              <strong>{t('Nota abaixo de 40: 0,5× e 40–50% guardado.', 'Score below 40: 0.5× and 40–50% in cash.')}</strong>{' '}
+              {t('Quase tudo está contra: preço caro, liquidez fraca ou fluxos saindo. O modelo compra menos, mas não para, porque a nota também erra.', 'Almost everything is against: an expensive price, weak liquidity or outflows. The model buys less but does not stop, because the score can also be wrong.')}
             </li>
             <li>
-              <strong>{t('Liquidez neutra (entre 40 e 60): 1× e 25–35% guardado.', 'Neutral liquidity (between 40 and 60): 1× and 25–35% in cash.')}</strong>{' '}
-              {t('A liquidez não diz nada claro, então o modelo não tem motivo para mudar o plano e segue o ritmo normal.', 'Liquidity says nothing clear, so the model has no reason to change the plan and keeps the normal pace.')}
+              <strong>{t('Nota entre 40 e 60: 1× e 25–35% guardado.', 'Score between 40 and 60: 1× and 25–35% in cash.')}</strong>{' '}
+              {t('Os sinais se equilibram, por exemplo preço abaixo do custo a favor e liquidez e fluxos contra. Sem motivo para mudar o plano, o modelo segue o ritmo normal.', 'The signals balance out, for example price below cost in favor and liquidity and flows against. With no reason to change the plan, the model keeps the normal pace.')}
             </li>
             <li>
-              <strong>{t('Liquidez a favor (acima de 60): 1,5× e 10–20% guardado.', 'Liquidity in favor (above 60): 1.5× and 10–20% in cash.')}</strong>{' '}
-              {t(
-                'É o ambiente que, em média, veio antes de retornos melhores, então o modelo aumenta a exposição. Não vai a 100% porque a liquidez a favor também já enganou: em 2020, o salto de dinheiro fez esperar retornos muito maiores do que os que vieram.',
-                'It is the environment that, on average, came before better returns, so the model increases exposure. It does not go to 100% because favorable liquidity has also misled: in 2020, the surge of money led to expecting far larger returns than those that came.',
-              )}
+              <strong>{t('Nota acima de 60: 1,5× e 10–20% guardado.', 'Score above 60: 1.5× and 10–20% in cash.')}</strong>{' '}
+              {t('A maior parte dos sinais está a favor. É o ambiente que, no histórico, veio antes dos melhores retornos de 12 meses, então o modelo aumenta a exposição, sem ir a 100%.', 'Most signals are in favor. Historically, this environment came before the best 12-month returns, so the model increases exposure, without going to 100%.')}
             </li>
           </ul>
           <p className="small muted">

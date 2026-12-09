@@ -184,8 +184,8 @@ export function History({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
           <h3>{t('O timing agregou valor', 'Timing added value')}</h3>
           <p>
             {t(
-              `Uma carteira com a mesma fatia média de BTC (${fmtNum(B.avgBtcShare, 0)}%), mas sem olhar o mercado, multiplicou o dinheiro por ${fmtNum(fixa.multiple, 1)}, contra ${fmtNum(modelo.multiple, 1)} das regras do modelo. Ou seja, mudar a fatia de BTC conforme a liquidez rendeu mais do que manter uma fatia fixa.`,
-              `A portfolio with the same average BTC share (${fmtNum(B.avgBtcShare, 0)}%), but ignoring the market, multiplied money by ${fmtNum(fixa.multiple, 1)}, versus ${fmtNum(modelo.multiple, 1)} for the model’s rules. In other words, changing the BTC share by liquidity returned more than keeping a fixed share.`,
+              `Uma carteira com a mesma fatia média de BTC (${fmtNum(B.avgBtcShare, 0)}%), mas sem olhar o mercado, multiplicou o dinheiro por ${fmtNum(fixa.multiple, 1)}, contra ${fmtNum(modelo.multiple, 1)} das regras do modelo. Ou seja, mudar a fatia de BTC conforme a nota rendeu mais do que manter uma fatia fixa.`,
+              `A portfolio with the same average BTC share (${fmtNum(B.avgBtcShare, 0)}%), but ignoring the market, multiplied money by ${fmtNum(fixa.multiple, 1)}, versus ${fmtNum(modelo.multiple, 1)} for the model’s rules. In other words, changing the BTC share by the score returned more than keeping a fixed share.`,
             )}
           </p>
         </div>
@@ -317,8 +317,8 @@ export function History({ m, snap }: { m: ModelOutput; snap: Snapshot }) {
         <p className="chart-note">
           <strong>{t('Como cada estratégia funciona.', 'How each strategy works.')}</strong>{' '}
           {t(
-            `A compra fixa compra BTC com todo o aporte, toda semana. As regras do modelo miram uma fatia de BTC definida pela liquidez (55% com liquidez fraca, 70% com liquidez neutra e 85% com liquidez forte) e andam um oitavo da distância até ela por semana, comprando ou vendendo. A fatia fixa mantém sempre ${fmtNum(B.avgBtcShare, 0)}% em BTC, a média do modelo, sem olhar o mercado. Valores em unidades de aporte (100 por semana).`,
-            `Weekly buying puts the whole contribution into BTC every week. The model’s rules target a BTC share set by liquidity (55% with weak liquidity, 70% with neutral liquidity and 85% with strong liquidity) and move one eighth of the way toward it each week, buying or selling. The fixed share always keeps ${fmtNum(B.avgBtcShare, 0)}% in BTC, the model’s average, ignoring the market. Values in contribution units (100 per week).`,
+            `A compra fixa compra BTC com todo o aporte, toda semana. As regras do modelo miram uma fatia de BTC definida pela nota geral (55% com nota abaixo de 40, 70% entre 40 e 60 e 85% acima de 60) e andam um oitavo da distância até ela por semana, comprando ou vendendo. A fatia fixa mantém sempre ${fmtNum(B.avgBtcShare, 0)}% em BTC, a média do modelo, sem olhar o mercado. Valores em unidades de aporte (100 por semana).`,
+            `Weekly buying puts the whole contribution into BTC every week. The model’s rules target a BTC share set by the overall score (55% with a score below 40, 70% between 40 and 60 and 85% above 60) and move one eighth of the way toward it each week, buying or selling. The fixed share always keeps ${fmtNum(B.avgBtcShare, 0)}% in BTC, the model’s average, ignoring the market. Values in contribution units (100 per week).`,
           )}{' '}
           <a href="#estrategias">{t('Comparação completa, com o DCA guiado e a mistura metade e metade, na aba Estratégias.', 'Full comparison, with guided DCA and the half-and-half blend, in the Strategies tab.')}</a>
         </p>

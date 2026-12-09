@@ -389,7 +389,7 @@ export function generateNarrative(m: Input): Narrative {
             kind: 'baixa',
             title: t('Queda acelerada', 'Accelerated decline'),
             body: t(`A perda de ${usdK(s1.value)} com vendas fortes antecipa a ida para a zona de acumulação.`, `Losing ${usdK(s1.value)} on heavy selling brings forward the move into the accumulation zone.`),
-            meaning: t('Doloroso no curto prazo. O modelo só compraria mais quando a liquidez voltasse a crescer.', 'Painful in the short term. The model would only buy more once liquidity grew again.'),
+            meaning: t('Doloroso no curto prazo, mas preço mais baixo eleva a nota, e o modelo passaria a comprar mais.', 'Painful in the short term, but a lower price raises the score, and the model would start buying more.'),
             signals: [t('ETFs vendendo', 'ETFs selling'), t('Crédito ficando mais caro', 'Credit getting more expensive')],
           },
         );
@@ -402,7 +402,7 @@ export function generateNarrative(m: Input): Narrative {
               `O preço tende a voltar para testar ${usdK(s1.value)} como piso. Sem liquidez confirmando (nota ${Math.round(liq)}), o modelo espera consolidação, não aceleração.`,
               `Price tends to come back to test ${usdK(s1.value)} as a floor. Without liquidity confirming (score ${Math.round(liq)}), the model expects consolidation, not acceleration.`,
             ),
-            meaning: t('O modelo manteria o que já comprou; o ritmo de compra seguiria a liquidez.', 'The model would keep what it bought; the buying pace would follow liquidity.'),
+            meaning: t('O modelo manteria o que já comprou; o ritmo de compra seguiria a nota geral.', 'The model would keep what it bought; the buying pace would follow the overall score.'),
             signals: [t(`Quedas segurando acima de ${usdK(L.sth)}`, `Dips holding above ${usdK(L.sth)}`), t('Liquidez subindo para 50+', 'Liquidity rising to 50+')],
           },
           {
@@ -431,21 +431,21 @@ export function generateNarrative(m: Input): Narrative {
             `Com liquidez acima de 50 e preço acima de ${usdK(L.sth)}, quedas até esse nível são correções normais.`,
             `With liquidity above 50 and price above ${usdK(L.sth)}, dips down to that level are normal corrections.`,
           ),
-          meaning: t('O modelo manteria a posição; o ritmo de compra seguiria a liquidez.', 'The model would hold the position; the buying pace would follow liquidity.'),
+          meaning: t('O modelo manteria a posição; o ritmo de compra seguiria a nota geral.', 'The model would hold the position; the buying pace would follow the overall score.'),
           signals: [t('Liquidez estável ou subindo', 'Liquidity stable or rising'), t(`Quedas segurando em ${usdK(L.sth)}`, `Dips holding at ${usdK(L.sth)}`)],
         },
         {
           kind: 'alta',
           title: t('Aceleração para a euforia', 'Acceleration into euphoria'),
           body: t(`O MVRV pode subir até o limite de topo deste ciclo (${num(m.distLimit)}); os últimos topos vieram cada vez mais baixos. Teto da tendência hoje: ${usdK(r.plTop)}.`, `MVRV could rise to this cycle’s top threshold (${num(m.distLimit)}); recent tops have come ever lower. Trend ceiling today: ${usdK(r.plTop)}.`),
-          meaning: t('Preço caro não é, sozinho, motivo para vender: nos testes, o MVRV alto não antecipou quedas. O tamanho da posição seguiria a liquidez.', 'An expensive price alone is no reason to sell: in tests, high MVRV did not anticipate declines. Position size would follow liquidity.'),
+          meaning: t('Preço caro não é, sozinho, motivo para vender: nos testes, o MVRV alto não antecipou quedas. Preço caro baixa a nota, e o modelo compraria menos.', 'An expensive price alone is no reason to sell: in tests, high MVRV did not anticipate declines. An expensive price lowers the score, and the model would buy less.'),
           signals: [t('Funding alto por semanas', 'High funding for weeks'), t('MVRV acima de 2,3', 'MVRV above 2.3')],
         },
         {
           kind: 'baixa',
           title: t('A alta perde força', 'The rally fades'),
           body: t(`Dois fechamentos semanais abaixo de ${usdK(L.sth)} com liquidez caindo levam a Transição.`, `Two weekly closes below ${usdK(L.sth)} with falling liquidity lead to Transition.`),
-          meaning: t('Com a liquidez caindo, o modelo reduziria as compras e a exposição aos poucos.', 'With liquidity falling, the model would cut purchases and exposure gradually.'),
+          meaning: t('Se a nota cair, o modelo reduziria as compras e a exposição aos poucos.', 'If the score falls, the model would cut purchases and exposure gradually.'),
           signals: [t('Liquidez virando para baixo', 'Liquidity turning down'), t('ETFs vendendo', 'ETFs selling')],
         },
       );
@@ -456,14 +456,14 @@ export function generateNarrative(m: Input): Narrative {
           kind: 'base',
           title: t('Formação de topo', 'Top forming'),
           body: t(`O MVRV em ${num(r.mvrv)} está na faixa dos topos anteriores. O modelo espera muita oscilação e perda gradual de força.`, `MVRV at ${num(r.mvrv)} is in the range of previous tops. The model expects high volatility and a gradual loss of strength.`),
-          meaning: t('O modelo não venderia por causa da fase; reduziria a exposição aos poucos se a liquidez enfraquecesse.', 'The model would not sell because of the phase; it would reduce exposure gradually if liquidity weakened.'),
+          meaning: t('O modelo não venderia por causa da fase; com preço caro, a nota cai e ele reduziria a exposição aos poucos.', 'The model would not sell because of the phase; with an expensive price, the score falls and it would reduce exposure gradually.'),
           signals: [t('Investidores antigos vendendo', 'Long-time holders selling'), t('Funding alto', 'High funding')],
         },
         {
           kind: 'alta',
           title: t('Última esticada', 'Final stretch'),
           body: t(`Com liquidez forte, o preço pode ir até o teto da tendência (${usdK(r.plTop)}) antes de virar.`, `With strong liquidity, price could reach the trend ceiling (${usdK(r.plTop)}) before turning.`),
-          meaning: t('Com liquidez forte, o modelo manteria a posição maior, mesmo com o preço caro.', 'With strong liquidity, the model would keep the larger position, even with an expensive price.'),
+          meaning: t('A liquidez forte segura a nota, mas o preço caro a puxa para baixo; o tamanho da posição seguiria o saldo das duas.', 'Strong liquidity holds the score up, but the expensive price pulls it down; position size would follow the balance of the two.'),
           signals: [t('Liquidez acima de 60', 'Liquidity above 60'), t('ETFs comprando forte', 'ETFs buying heavily')],
         },
         {
@@ -495,7 +495,7 @@ export function generateNarrative(m: Input): Narrative {
       ifInvalidated.push({
         title: t(`Se o preço fechar uma semana abaixo de ${usdK(rule.level)}`, `If price closes a week below ${usdK(rule.level)}`),
         steps: [
-          t('O ritmo de compra continuaria seguindo a liquidez, não o preço.', 'The buying pace would keep following liquidity, not price.'),
+          t('O ritmo de compra continuaria seguindo a nota geral; preço mais baixo tende a elevar a nota.', 'The buying pace would keep following the overall score; a lower price tends to raise it.'),
           t('Não usaria alavancagem nem faria compras grandes para "baixar o preço médio".', 'It would not use leverage or make large purchases to "average down".'),
         ],
       });
@@ -503,7 +503,7 @@ export function generateNarrative(m: Input): Narrative {
       ifInvalidated.push({
         title: t('Se a liquidez global encolher com estresse', 'If global liquidity shrinks under stress'),
         steps: [
-          t('O modelo compraria metade do valor normal (0,5×) e manteria 40–50% guardado, como manda a regra para liquidez fraca.', 'The model would buy half the normal amount (0.5×) and keep 40–50% in cash, as the weak-liquidity rule says.'),
+          t('A nota geral cairia; abaixo de 40, o modelo compraria metade do valor normal (0,5×) e manteria 40–50% guardado.', 'The overall score would fall; below 40, the model would buy half the normal amount (0.5×) and keep 40–50% in cash.'),
           t('Preservaria o dinheiro guardado: quando o crédito aperta, quase tudo cai junto.', 'It would preserve cash: when credit tightens, almost everything falls together.'),
           t('Voltaria ao normal quando a liquidez voltasse a crescer e o NFCI ficasse abaixo de 0 por duas semanas.', 'It would return to normal once liquidity grew again and NFCI stayed below 0 for two weeks.'),
         ],
@@ -520,14 +520,14 @@ export function generateNarrative(m: Input): Narrative {
       ifInvalidated.push({
         title: t('Se a alta perder sustentação', 'If the rally loses support'),
         steps: [
-          t('Se a liquidez também caísse, o modelo reduziria as compras e a exposição aos poucos, sem vender tudo.', 'If liquidity also fell, the model would cut purchases and exposure gradually, without selling everything.'),
+          t('Se a nota geral também caísse, o modelo reduziria as compras e a exposição aos poucos, sem vender tudo.', 'If the overall score also fell, the model would cut purchases and exposure gradually, without selling everything.'),
           t(`Reavaliaria quando o preço voltasse acima de ${usdK(L.sth)} com liquidez acima de 50.`, `It would reassess once price was back above ${usdK(L.sth)} with liquidity above 50.`),
         ],
       });
     if (rule.id === 'mvrv')
       ifInvalidated.push(
         p.phase === 'markup'
-          ? { title: t(`Se o MVRV passar de ${num(m.distLimit)}`, `If MVRV rises above ${num(m.distLimit)}`), steps: [t('O modelo não venderia por causa do MVRV: nos testes, o MVRV alto não antecipou quedas. O tamanho da posição continuaria seguindo a liquidez.', 'The model would not sell because of MVRV: in tests, high MVRV did not anticipate declines. Position size would keep following liquidity.')] }
+          ? { title: t(`Se o MVRV passar de ${num(m.distLimit)}`, `If MVRV rises above ${num(m.distLimit)}`), steps: [t('O modelo não venderia por causa do MVRV: nos testes, o MVRV alto não antecipou quedas. Com o preço caro, a nota cai e o modelo compraria menos.', 'The model would not sell because of MVRV: in tests, high MVRV did not anticipate declines. With an expensive price, the score falls and the model would buy less.')] }
           : { title: t('Se o topo não se confirmar', 'If the top is not confirmed'), steps: [t('O modelo manteria a posição e voltaria a comprar pouco nas quedas.', 'The model would hold the position and resume small purchases on dips.')] },
       );
   }
