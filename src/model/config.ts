@@ -193,9 +193,9 @@ export const PHASE_RULES = {
 
 /** Faixas do score composto */
 export const SCORE_BANDS = [
-  { min: 75, tone: 'good', get label() { return t('Acumulação forte', 'Strong accumulation'); } },
-  { min: 60, tone: 'good', get label() { return t('Acumulação gradual', 'Gradual accumulation'); } },
-  { min: 45, tone: 'neutral', get label() { return t('Neutro', 'Neutral'); } },
+  { min: 75, tone: 'good', get label() { return t('Muito favorável', 'Very favorable'); } },
+  { min: 60, tone: 'good', get label() { return t('Favorável', 'Favorable'); } },
+  { min: 45, tone: 'neutral', get label() { return t('Neutra', 'Neutral'); } },
   { min: 30, tone: 'warn', get label() { return t('Cautela', 'Caution'); } },
   { min: 0, tone: 'bad', get label() { return t('Risco elevado', 'High risk'); } },
 ];

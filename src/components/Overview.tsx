@@ -218,29 +218,29 @@ export function Overview({ m }: { m: ModelOutput }) {
           </div>
           <dl className="score-facts">
             <div>
-              <dt>{t('Liquidez', 'Liquidity')}</dt>
+              <dt>{t('Liquidez global', 'Global liquidity')}</dt>
               <dd>
-                {fmtNum(liqScore, 0)} · {liqScore < 40 ? t('contra', 'against') : liqScore < 60 ? t('neutra', 'neutral') : t('a favor', 'in favor')}
+                {fmtNum(liqScore, 0)} · {liqScore < 40 ? t('contra o BTC', 'against BTC') : liqScore < 60 ? t('neutra', 'neutral') : t('a favor do BTC', 'in favor of BTC')}
               </dd>
             </div>
             {row.mvrv != null && (
               <div>
-                <dt>{t('Preço x custo (MVRV)', 'Price vs cost (MVRV)')}</dt>
+                <dt>{t('Preço em relação ao custo (MVRV)', 'Price relative to cost (MVRV)')}</dt>
                 <dd>
                   {fmtNum(row.mvrv, 2)} · {row.mvrv < 1 ? t('abaixo do custo', 'below cost') : row.mvrv < 1.5 ? t('perto do custo', 'near cost') : row.mvrv < 2.4 ? t('acima do custo', 'above cost') : t('caro', 'expensive')}
                 </dd>
               </div>
             )}
             <div>
-              <dt>{t('Fluxos (ETFs, corretoras)', 'Flows (ETFs, exchanges)')}</dt>
+              <dt>{t('Fluxo de ETFs e corretoras', 'ETF and exchange flows')}</dt>
               <dd>
-                {fmtNum(flowScore, 0)} · {flowScore < 40 ? t('vendendo', 'selling') : flowScore < 60 ? t('equilibrados', 'balanced') : t('comprando', 'buying')}
+                {fmtNum(flowScore, 0)} · {flowScore < 40 ? t('saindo dinheiro', 'money leaving') : flowScore < 60 ? t('equilibrado', 'balanced') : t('entrando dinheiro', 'money coming in')}
               </dd>
             </div>
             <div>
-              <dt>{t('O modelo faria', 'The model would')}</dt>
+              <dt>{t('O que o modelo faria', 'What the model would do')}</dt>
               <dd>
-                {t(`${fmtNum(P.dcaMultiplier, P.dcaMultiplier % 1 ? 1 : 0)}× nas compras · ${P.cashReserve[0]}–${P.cashReserve[1]}% guardado`, `${fmtNum(P.dcaMultiplier, P.dcaMultiplier % 1 ? 1 : 0)}× purchases · ${P.cashReserve[0]}–${P.cashReserve[1]}% in cash`)}
+                {t(`compras de ${fmtNum(P.dcaMultiplier, P.dcaMultiplier % 1 ? 1 : 0)}× · ${P.cashReserve[0]}–${P.cashReserve[1]}% guardados`, `${fmtNum(P.dcaMultiplier, P.dcaMultiplier % 1 ? 1 : 0)}× purchases · ${P.cashReserve[0]}–${P.cashReserve[1]}% in cash`)}
               </dd>
             </div>
           </dl>

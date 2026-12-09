@@ -466,3 +466,7 @@ ul.legend-inline { list-style: none; padding: 0; }
 .phase-pill:hover { opacity: 0.9; }
 :root:not([data-theme='light']) .phase-head { border-bottom-color: rgba(11, 11, 11, 0.25); }
 :root:not([data-theme='light']) .phase-pill { background: #0b0b0b; color: #f7931a; }
+.score-facts { gap: 10px; }
+.score-facts > div { display: block; }
+.score-facts dt { white-space: normal; margin-bottom: 1px; }
+.score-facts dd { text-align: left; font-size: 1rem; }
